@@ -283,6 +283,18 @@ async function testMailDraft() {
   frame.remove();
 }
 
+// Review F-03: a long Kazakh message would make a mailto: link some mail apps ignore.
+async function testLongMessage() {
+  const frame = await openPage('contact.html?lang=kk', DESKTOP);
+  const opened = watchMailto(frame);
+  await submitForm(frame, { name: 'Test Visitor', email: 'visitor@example.com', message: 'ә'.repeat(400) });
+  const shown = doc(frame).getElementById('message-error').textContent;
+  check('F-03', 'long message: Kazakh "too long" error is shown',
+    shown === strings(frame).kk['error.message.tooLong'], 'shown: "' + shown + '"');
+  check('F-03', 'long message: no mail draft is opened', opened.length === 0, opened.join(', '));
+  frame.remove();
+}
+
 // A crash in one test is reported as a failure and the other tests still run.
 async function run(id, test) {
   try {
@@ -298,6 +310,7 @@ async function main() {
   await run('AC-02', testLanguageIsKept);
   for (const page of PAGES) await run('AC-03', () => testMobileMenu(page));
   await run('I18N', testAllPages);
+  await run('F-03', testLongMessage);
   await run('AC-07', testFormErrors);
   await run('AC-08', testMailDraft);
   document.getElementById('results').textContent = JSON.stringify(results);

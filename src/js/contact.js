@@ -2,6 +2,12 @@
 (function () {
   'use strict';
 
+  // If strings.js failed to load, i18n.js did not run either: keep Send disabled (review F-13).
+  if (!window.I18N) return;
+
+  // Some mail apps (notably on Windows) ignore longer mailto: links; Cyrillic text grows 6x when encoded.
+  const MAX_MAILTO = 1800;
+
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
   const fields = ['name', 'email', 'message'].map((id) => document.getElementById(id));
@@ -21,7 +27,9 @@
     const key = errorKey(field);
     field.setCustomValidity(key ? window.I18N.t(key) : '');
     field.setAttribute('aria-invalid', String(!field.validity.valid));
-    document.getElementById(field.id + '-error').textContent = field.validationMessage;
+    const box = document.getElementById(field.id + '-error');
+    // Rewrite the live region only when the text changes, so screen readers do not repeat it (F-11).
+    if (box.textContent !== field.validationMessage) box.textContent = field.validationMessage;
     return field.validity.valid;
   }
 
@@ -43,8 +51,17 @@
       invalid[0].focus();
       return;
     }
+    const link = mailtoLink();
+    if (link.length > MAX_MAILTO) {
+      const message = fields[2];
+      message.setCustomValidity(window.I18N.t('error.message.tooLong'));
+      message.setAttribute('aria-invalid', 'true');
+      document.getElementById('message-error').textContent = message.validationMessage;
+      message.focus();
+      return;
+    }
     status.textContent = window.I18N.t('form.opened');
-    window.location.href = mailtoLink();
+    window.location.href = link;
   });
 
   fields.forEach((field) => {

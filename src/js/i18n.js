@@ -65,9 +65,10 @@
     try { history.replaceState(null, '', url.href); } catch (e) { /* not allowed everywhere */ }
   }
 
-  function apply(lang) {
+  // Only a click on a language button is remembered (review F-08); links carry ?lang= anyway.
+  function apply(lang, remember) {
     current = lang;
-    store(lang);
+    if (remember) store(lang);
     translateElements();
 
     const page = document.body.dataset.page;
@@ -85,7 +86,13 @@
   }
 
   buttons.forEach((button) => {
-    button.addEventListener('click', () => apply(button.dataset.lang));
+    button.addEventListener('click', () => apply(button.dataset.lang, true));
+  });
+
+  // Back/forward cache restores the old page without running scripts again (review F-02).
+  window.addEventListener('pageshow', (event) => {
+    const stored = readStored();
+    if (event.persisted && LANGS.includes(stored) && stored !== current) apply(stored);
   });
 
   window.I18N = { t };
