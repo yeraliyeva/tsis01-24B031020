@@ -1,17 +1,17 @@
 """Build submission/01_Report.pdf and submission/03_AI_Evidence.pdf from the Markdown/CSV sources.
 
 The PDFs are generated, never edited by hand, so they always say the same as docs/ and ai/.
-Needs Node (npx, for the `marked` Markdown converter) and Google Chrome (headless print).
-Usage: python3 tools/build_pdf.py            (set CHROME=/path/to/chrome if not on macOS)
+Needs Node (npx, for the `marked` Markdown converter) and Chromium/Chrome (headless print, see tools/browser.py).
+Usage: python3 tools/build_pdf.py
 """
 import csv
-import os
 import pathlib
 import subprocess
 import tempfile
 
+import browser  # tools/browser.py: Chromium path + headless-only flags
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 
 CSS = """
 body{font:11pt/1.5 Georgia,"Times New Roman",serif;color:#2a211b;margin:0}
@@ -48,9 +48,8 @@ def to_pdf(parts, out, title):
         page = pathlib.Path(tmp) / "report.html"
         page.write_text(f'<!doctype html><html><head><meta charset="utf-8"><title>{title}</title>'
                         f"<style>{CSS}</style></head><body>{html}</body></html>", encoding="utf-8")
-        subprocess.run([CHROME, "--headless", "--disable-gpu", "--no-pdf-header-footer",
-                        f"--user-data-dir={tmp}/profile", "--allow-file-access-from-files",
-                        f"--print-to-pdf={out}", page.as_uri()], check=True, capture_output=True)
+        subprocess.run(browser.command(f"{tmp}/profile", "--no-pdf-header-footer", "--allow-file-access-from-files",
+                                       f"--print-to-pdf={out}", page.as_uri()), check=True, capture_output=True)
     print("wrote", out.relative_to(ROOT))
 
 

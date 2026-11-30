@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Browser checks with headless Google Chrome. Standard library only, no network.
+"""Browser checks with headless Chromium (tools/browser.py picks the binary). Standard library only, no network.
 
 Run:  python3 tests/browser_check.py
-      CHROME=/path/to/chrome python3 tests/browser_check.py
+      CHROME=/path/to/chrome python3 tests/browser_check.py   (default: see tools/browser.py)
 
 How it works:
   1. A small web server on a free local port serves src/ and tests/harness.html.
@@ -13,7 +13,6 @@ The results are printed and saved to docs/evidence/browser-check.txt.
 import functools
 import html
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -24,11 +23,13 @@ from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+import browser  # noqa: E402  (tools/browser.py: Chromium path + headless-only flags)
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 HARNESS = ROOT / "tests" / "harness.html"
 EVIDENCE = ROOT / "docs" / "evidence" / "browser-check.txt"
-MAC_CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -46,16 +47,11 @@ class Handler(SimpleHTTPRequestHandler):
         pass  # keep the test output clean
 
 
-def dump_dom(chrome, url):
+def dump_dom(url):
     """Open url in headless Chrome and return the HTML after the scripts have run."""
     profile = tempfile.mkdtemp(prefix="site-test-")
-    command = [
-        chrome,
-        "--headless",
-        "--disable-gpu",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "--user-data-dir=" + profile,  # empty profile: nothing stored from earlier runs
+    command = browser.command(
+        profile,                       # empty profile: nothing stored from earlier runs
         "--lang=en-US",
         "--window-size=1400,900",
         "--hide-scrollbars",           # so an iframe 375 px wide has 375 px of room
@@ -65,7 +61,7 @@ def dump_dom(chrome, url):
         "--virtual-time-budget=120000",
         "--dump-dom",
         url,
-    ]
+    )
     try:
         done = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                               timeout=180)
@@ -75,7 +71,7 @@ def dump_dom(chrome, url):
     return done.stdout.decode("utf-8", errors="replace")
 
 
-def run_harness(chrome):
+def run_harness():
     """Return the list of results written by the harness."""
     pages = ",".join(sorted(path.name for path in SRC.glob("*.html")))
     handler = functools.partial(Handler, directory=str(SRC))
@@ -83,7 +79,7 @@ def run_harness(chrome):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         url = "http://127.0.0.1:%d/tests/harness.html?pages=%s" % (server.server_port, pages)
-        dom = dump_dom(chrome, url)
+        dom = dump_dom(url)
     finally:
         server.shutdown()
         server.server_close()
@@ -95,9 +91,8 @@ def run_harness(chrome):
 
 
 def main():
-    chrome = os.environ.get("CHROME", MAC_CHROME)
     try:
-        results = run_harness(chrome)
+        results = run_harness()
     except (OSError, subprocess.TimeoutExpired, RuntimeError) as error:
         results = [{"status": "FAIL", "id": "SETUP", "name": "browser run",
                     "detail": str(error)}]

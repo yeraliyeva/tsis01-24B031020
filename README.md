@@ -24,7 +24,7 @@ Nothing to install for the site itself.
 ```bash
 python3 -m http.server 8000 -d src      # open http://localhost:8000/
 python3 tests/check_site.py             # static checks
-python3 tests/browser_check.py          # headless Chrome checks (needs Google Chrome)
+python3 tests/browser_check.py          # headless Chromium checks (see tools/browser.py)
 python3 tools/build_pdf.py              # rebuild the PDFs in submission/ (needs Chrome + Node)
 ```
 

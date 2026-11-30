@@ -22,7 +22,7 @@ python3 tools/render_diagrams.py        # docs/diagrams/*.puml -> .png (HTTPS Pl
 python3 tools/build_pdf.py              # submission/01_Report.pdf and 03_AI_Evidence.pdf
 ```
 
-Requirements: Python 3.9+, Google Chrome, Node.js (only `npx marked` for the PDF build).
+Requirements: Python 3.9+, a Chromium (the one Playwright caches is used first, otherwise Google Chrome; see `tools/browser.py`, always headless), Node.js (only `npx marked` for the PDF build).
 
 ## Conventions
 
