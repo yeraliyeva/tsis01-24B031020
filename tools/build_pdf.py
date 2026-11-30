@@ -6,6 +6,8 @@ Usage: python3 tools/build_pdf.py
 """
 import csv
 import pathlib
+import posixpath
+import re
 import subprocess
 import tempfile
 
@@ -34,8 +36,15 @@ def csv_table(path):
     return "\n".join(lines)
 
 
+REPO = "https://github.com/yeraliyeva/tsis01-24B031020/blob/v1.0/"
+LINK = re.compile(r"(?<!!)\[([^\]]*)\]\((?!https?:|#|mailto:)([^)\s]+)\)")
+
+
 def fix_links(md, base):
-    # images are resolved from the temp HTML, so make docs-relative paths absolute file URLs
+    """Images are embedded from local files; text links point to the tagged release on GitHub,
+    so the PDF never contains local file paths."""
+    folder = base.relative_to(ROOT).as_posix()
+    md = LINK.sub(lambda m: "[%s](%s%s)" % (m.group(1), REPO, posixpath.normpath(posixpath.join(folder, m.group(2)))), md)
     return md.replace("](diagrams/", f"]({(base / 'diagrams').as_uri()}/").replace(
         "](evidence/", f"]({(base / 'evidence').as_uri()}/")
 
@@ -74,8 +83,11 @@ def main():
 
     evidence = [info.replace("Personal website", "AI evidence"),
                 fix_links((docs / "05_ai_review.md").read_text("utf-8"), docs)]
-    evidence += [f.read_text("utf-8").replace("\n---\n", "\n\n", 1).replace("---\n", "```yaml\n", 1).replace(
-        "\n\n## Prompt summary", "\n```\n\n## Prompt summary", 1) for f in sorted((ROOT / "ai").glob("exchange-*.md"))]
+    for f in sorted((ROOT / "ai").glob("exchange-*.md")):
+        text = fix_links(f.read_text("utf-8"), ROOT / "ai")
+        # show the YAML front matter as a code block instead of a horizontal rule
+        front, rest = text.split("\n---\n", 1)
+        evidence.append("```yaml\n" + front.lstrip("-\n") + "\n```\n\n" + rest)
     to_pdf(evidence, sub / "03_AI_Evidence.pdf", "TSIS 01 AI evidence - Anel Yeraliyeva")
 
 
