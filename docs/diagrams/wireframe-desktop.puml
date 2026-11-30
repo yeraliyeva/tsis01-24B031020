@@ -1,0 +1,21 @@
+@startsalt
+title Desktop wireframe (1280 px), About page
+{+
+  {  <b>Anel Yeraliyeva</b> | . | Home | <u>About</u> | Activities | Projects | Contact | . | [KK] | [RU] | [EN] }
+  ==
+  { <size:18><b>About me</b></size> }
+  .
+  {+ <b>Education</b> [education] |
+     KBTU, major ..........  ;
+     2024 - now ;
+     Previous high school ..... }
+  .
+  { <b>Completed subjects</b> [subjects] }
+  {+ Subject 1 | Subject 2 | Subject 3
+     one line | one line | one line }
+  {+ Subject 4 | Subject 5 | Subject 6
+     one line | one line | one line }
+  ==
+  { footer: (c) 2026 . privacy . GitHub }
+}
+@endsalt

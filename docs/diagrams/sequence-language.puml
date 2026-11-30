@@ -1,0 +1,29 @@
+@startuml
+title Language switching and persistence (FR-02, FR-03)
+actor Visitor
+participant "Page\n(about.html)" as Page
+participant "i18n.js" as I18n
+participant "strings.js\n(window.STRINGS)" as Strings
+database "localStorage\n'lang'" as LS
+
+== First load ==
+Visitor -> Page : open about.html?lang=ru
+Page -> I18n : DOMContentLoaded
+I18n -> I18n : pick language:\n?lang= > localStorage > browser > "en"
+I18n -> LS : setItem("lang", "ru")
+I18n -> Strings : STRINGS.ru[key] for every [data-i18n]
+I18n -> Page : set textContent / attributes,\n<html lang="ru">, <title>, meta description
+I18n -> Page : add ?lang=ru to internal links,\nmark RU button aria-pressed="true"
+
+== Visitor presses KK ==
+Visitor -> Page : click [data-testid="lang-kk"]
+Page -> I18n : apply("kk")
+I18n -> LS : setItem("lang", "kk")
+I18n -> Strings : STRINGS.kk[key]
+I18n -> Page : re-render texts, <html lang="kk">,\nupdate links and URL (history.replaceState)
+Page --> Visitor : same page, now in Kazakh
+
+== Visitor follows a link ==
+Visitor -> Page : click "Жобалар" (projects.html?lang=kk)
+note right : the language travels in the URL,\nso the next page opens in Kazakh\neven if localStorage is blocked
+@enduml

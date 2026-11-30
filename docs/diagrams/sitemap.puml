@@ -1,0 +1,13 @@
+@startmindmap
+title Sitemap (every page has the same header: nav + KK / RU / EN)
+* Home\nindex.html\n[intro]
+** About\nabout.html\n[education] [subjects]
+** Activities\nactivities.html\n[activities]
+*** hobbies
+*** achievements
+*** extracurricular
+** Projects\nprojects.html\n[projects] [plans]
+** Contact\ncontact.html\n[contact] [privacy]
+*** mailto: form
+** 404.html\n(any unknown URL)
+@endmindmap

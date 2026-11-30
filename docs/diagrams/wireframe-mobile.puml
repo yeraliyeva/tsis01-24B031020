@@ -1,0 +1,23 @@
+@startsalt
+title Mobile wireframe (375 px), menu open
+{+
+  { <b>Anel Y.</b> | . | [ ☰ ] }
+  {+ Home
+     <u>About</u>
+     Activities
+     Projects
+     Contact
+     { [KK] | [RU] | [EN] } }
+  ==
+  { <b>About me</b> }
+  {+ <b>Education</b>
+     KBTU, major ...
+     High school ... }
+  {+ Subject 1
+     one line }
+  {+ Subject 2
+     one line }
+  ..
+  { footer }
+}
+@endsalt

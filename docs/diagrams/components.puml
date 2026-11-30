@@ -1,0 +1,39 @@
+@startuml
+title Component diagram: static site on InfinityFree
+skinparam componentStyle rectangle
+
+node "Visitor's browser" {
+  package "Pages (src/*.html)" {
+    [index.html] as P1
+    [about.html] as P2
+    [activities.html] as P3
+    [projects.html] as P4
+    [contact.html] as P5
+    [404.html] as P6
+  }
+  [css/style.css\n(shared design tokens + layout)] as CSS
+  [i18n/strings.js\nSTRINGS = {kk, ru, en}] as STR
+  [js/i18n.js\napply(lang), link rewriting] as I18N
+  [js/site.js\nmenu, reveal animation] as SITE
+  [js/contact.js\nvalidation + mailto] as FORM
+  database "localStorage\n(lang only)" as LS
+  [Visitor's mail app] as MAIL
+}
+
+node "InfinityFree (HTTPS)" {
+  folder "htdocs" as HT
+  [.htaccess\nforce HTTPS, 404, headers] as HTA
+}
+
+P1 ..> CSS
+P1 ..> STR
+P1 ..> I18N
+P1 ..> SITE
+P5 ..> FORM
+I18N --> STR : reads keys
+I18N --> LS : stores choice
+FORM --> STR : localized messages
+FORM --> MAIL : mailto: link
+HT --> P1 : serves files
+HTA --> HT : rules
+@enduml
