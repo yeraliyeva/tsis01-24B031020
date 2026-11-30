@@ -1,1 +1,37 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Every page shows the same main navigation with links to Home, About, Activities, Projects and Contact, and marks the current page",high,1
+FR-02,FR,,"Every page has three language buttons (KK, RU, EN) that translate all visible text, the page title and the meta description",high,1
+FR-03,FR,,"Switching the language updates <html lang> and the choice is kept when the visitor moves to another page or reloads",high,1
+FR-04,FR,,"On screens narrower than 760 px the navigation collapses behind a menu button that opens and closes it",high,1
+FR-05,FR,,"The Home page gives a short introduction and links to the rest of the site",high,1
+FR-06,FR,,"The About page shows my education: KBTU, my major and my previous high school, plus a list of completed subjects with a one-line description each and no grades",high,1
+FR-07,FR,,"The Activities page groups hobbies, achievements and extracurricular activities under separate headings",high,1
+FR-08,FR,,"The Projects page lists projects with title, short description, my role and a link only when the link is safe to publish, and shows my future study and career plans",high,1
+FR-09,FR,,"The Contact page has a form (name, email, message) that validates input in the current language and then opens the visitor's mail app with a prepared message",high,2
+FR-10,FR,,"The Contact page shows public contact links and a short privacy statement",high,2
+FR-11,FR,,"An unknown URL shows a translated 404 page with a way back to Home",medium,2
+NFR-01,NFR,,"Responsiveness: no horizontal scrolling at 375 px width in any language; layout also checked at 1280 px",high,1
+NFR-02,NFR,,"Usability: every page is reachable from every other page in one click or two taps on mobile; the active page and active language are visibly marked",high,1
+NFR-03,NFR,,"Accessibility: semantic landmarks, one h1 per page, alt text or aria-hidden on every image, labelled form fields, visible keyboard focus, text contrast at least 4.5:1, animations disabled with prefers-reduced-motion",high,2
+NFR-04,NFR,,"Privacy: no phone number, home address, grades, documents, private photos, trackers or third-party cookies; only the language choice is stored in the browser",high,1
+NFR-05,NFR,,"Security: the site is served only over HTTPS with no http:// assets, the repository has no secrets, and form input is never inserted into the page as HTML",high,2
+NFR-06,NFR,,"Performance: no build step and no external requests; each page with its CSS and JS stays under 200 KB",medium,2
+NFR-07,NFR,,"Maintainability: one shared stylesheet, one shared script and one translation file; adding a sentence means adding one key in three languages",medium,1
+NFR-08,NFR,,"Compatibility: works in current Chrome, Firefox and Safari; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly with UTF-8",medium,2
+US-01,US,FR-02,"As a visitor I want to read the site in Kazakh, Russian or English so that I understand it in my own language",high,1
+AC-01,AC,US-01,"Given the Home page in English, When I press KK, Then the headings, navigation and page title are in Kazakh and <html lang> is kk",high,1
+US-02,US,FR-03,"As a visitor I want my language choice to stay when I change pages so that I do not have to choose it again",high,1
+AC-02,AC,US-02,"Given I selected RU on the Home page, When I open the Projects page from the menu, Then the Projects page is already in Russian",high,1
+US-03,US,FR-04,"As a mobile visitor I want a compact menu so that I can move between pages on a small screen",high,1
+AC-03,AC,US-03,"Given a 375 px wide screen, When I tap the menu button, Then all five page links appear and the page does not scroll sideways",high,1
+US-04,US,FR-06,"As a recruiter I want to see where and what the student studies so that I can understand her background",high,1
+AC-04,AC,US-04,"Given the Home page, When I open About, Then I see KBTU, the major, the previous high school and a list of subjects without grades",high,1
+US-05,US,FR-07,"As a classmate I want to see her activities and achievements so that I can find shared interests",medium,1
+AC-05,AC,US-05,"Given any page, When I open Activities, Then hobbies, achievements and extracurricular activities are shown under three headings",medium,1
+US-06,US,FR-08,"As a recruiter I want to look at projects and plans so that I can judge her skills and direction",high,1
+AC-06,AC,US-06,"Given the Projects page, When I read a project card, Then I see its title, a description and her role, and the plans block is on the same page",high,1
+US-07,US,FR-09,"As a visitor I want clear error messages in my language so that I can fix the contact form",high,2
+AC-07,AC,US-07,"Given RU is selected and the message field is empty, When I press Send, Then a Russian error message is shown and no mail draft opens",high,2
+AC-08,AC,US-07,"Given all fields are valid, When I press Send, Then the mail app opens with the recipient, subject and my text filled in",high,2
+US-08,US,FR-10,"As a privacy-conscious visitor I want to know what happens with my data so that I can decide whether to write",medium,2
+AC-09,AC,US-08,"Given the Contact page, When I read the privacy block, Then it says the site stores only the language choice and that messages go through my own mail app",medium,2
