@@ -21,6 +21,8 @@ PASS  the three languages have the same keys
 PASS  no empty translation
 PASS  data-i18n-attr is written as attr:key
 PASS  every key used in the HTML exists in kk, ru and en
+PASS  English text in the HTML matches STRINGS.en
+PASS  contact details are identical in kk, ru and en
 WARN  [[FACT:...]] still in i18n/strings.js
 WARN  [[FACT:ACHIEVEMENT_1]] still in activities.html, i18n/strings.js
 WARN  [[FACT:ACHIEVEMENT_2]] still in activities.html, i18n/strings.js

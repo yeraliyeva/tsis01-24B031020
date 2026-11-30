@@ -32,12 +32,16 @@ class Page(HTMLParser):
         self._in_title = False
         self._in_nav = False
         self._svg_depth = 0     # an <svg> may have its own <title>
+        self.fallback = []      # (key, English text written in the HTML) for data-i18n elements
+        self._open = []         # data-i18n elements whose text is being collected
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
 
     def handle_starttag(self, tag, attrs):
         attributes = {key: value or "" for key, value in attrs}
         self.tags.append((tag, attributes, self._in_nav))
+        if "data-i18n" in attributes:
+            self._open.append((tag, attributes["data-i18n"], []))
         if tag == "svg":
             self._svg_depth += 1
         elif tag == "nav":
@@ -46,6 +50,9 @@ class Page(HTMLParser):
             self._in_title = True
 
     def handle_endtag(self, tag):
+        if self._open and self._open[-1][0] == tag:
+            _, key, parts = self._open.pop()
+            self.fallback.append((key, " ".join("".join(parts).split())))
         if tag == "svg":
             self._svg_depth -= 1
         elif tag == "nav":
@@ -54,6 +61,8 @@ class Page(HTMLParser):
             self._in_title = False
 
     def handle_data(self, data):
+        for _, _, parts in self._open:
+            parts.append(data)
         if self._in_title:
             self.title += data
 
@@ -238,6 +247,33 @@ def check_translations(pages, sources):
         for lang in LANGS if key not in tables[lang]])
 
 
+def check_fallback_and_contacts(pages, sources):
+    """Review F-15 and F-14: the English text in the HTML equals STRINGS.en, and contact
+    details are the same in every language (a typo in one language would change the recipient)."""
+    try:
+        strings, _ = parse_strings(sources["i18n/strings.js"])
+    except (KeyError, ValueError):
+        return  # already reported by check_translations
+    english = strings.get("en", {})
+    clean = lambda text: " ".join((text or "").split())
+    stale = []
+    for page in pages:
+        for key, text in page.fallback:
+            if key in english and text != clean(english[key]):
+                stale.append('%s %s: HTML "%s" vs en "%s"' % (page.name, key, text, english[key]))
+        body = page.find("body")
+        name = body[0].get("data-page") if body else None
+        if clean(page.title) != clean(english.get("page.%s.title" % name)):
+            stale.append("%s <title> differs from page.%s.title" % (page.name, name))
+        description = [m.get("content") for m in page.find("meta") if m.get("name") == "description"]
+        if description and clean(description[0]) != clean(english.get("page.%s.description" % name)):
+            stale.append("%s meta description differs from page.%s.description" % (page.name, name))
+    report("English text in the HTML matches STRINGS.en", stale)
+    report("contact details are identical in kk, ru and en", [
+        key for key in ("contact.email", "contact.linkedin")
+        if len({strings.get(lang, {}).get(key) for lang in LANGS}) != 1])
+
+
 def warn_about_facts(sources):
     """Placeholders are expected while the facts are being typed, so only warn."""
     tokens = {}
@@ -265,6 +301,7 @@ def main():
     check_links(pages)
     check_no_http(sources)
     check_translations(pages, sources)
+    check_fallback_and_contacts(pages, sources)
     warn_about_facts(sources)
 
     print("\n%d pages checked, %d failed check(s)" % (len(pages), failures))

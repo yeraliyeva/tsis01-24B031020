@@ -34,7 +34,7 @@ src/
   css/style.css             design tokens, layout, components
   i18n/strings.js           window.STRINGS = { kk: {...}, ru: {...}, en: {...} }
   js/i18n.js                picks and applies the language
-  js/site.js                mobile menu, current-page marker, reveal animation
+  js/site.js                mobile menu, skip link, reveal animation
   js/contact.js             form validation and mailto: (contact page only)
 ```
 
@@ -42,7 +42,7 @@ Every page has the same skeleton: skip link, `<header>` with site name, `<nav>` 
 
 ## Navigation
 
-- Five links in the header on every page, in the same order. The current page gets `aria-current="page"` and an underline.
+- Five links in the header on every page, in the same order. The current page has `aria-current="page"` written in its HTML (so it works without JavaScript) and is underlined.
 - On screens under 760 px the links and the language buttons collapse behind a menu button (`data-testid="menu"`, `aria-expanded`, `aria-controls`). Escape closes the menu.
 - A skip link jumps to `<main>`. Footer repeats a link to the privacy statement.
 - Unknown URLs land on `404.html` (set in `.htaccess`) with a link back home.
@@ -56,11 +56,13 @@ Shown in the sequence diagram. `js/i18n.js` chooses the language in this order: 
 3. marks the active button with `aria-pressed="true"`;
 4. adds `?lang=xx` to every internal link and updates the address bar with `history.replaceState`, so the language survives a page change even when storage is blocked.
 
+Only a click on a language button is saved to `localStorage`; an automatic default or a shared `?lang=` link is not (AI review F-08). When the browser restores a page from the back/forward cache, a `pageshow` handler re-applies the saved language, because scripts do not run again in that case (F-02).
+
 The contact form asks the same dictionary for its validation messages, so errors are always in the current language.
 
 ## Storage
 
-There is no server-side storage and no database. The browser keeps exactly one value, `localStorage["lang"]`. Messages from the contact form are never stored by the site; the visitor's own mail app sends them. The source of truth is this Git repository, with the release tagged `v1.0`.
+There is no server-side storage and no database. The browser keeps exactly one value, `localStorage["lang"]`, and only after the visitor presses a language button. Messages from the contact form are never stored by the site; the visitor's own mail app sends them. The source of truth is this Git repository, with the release tagged `v1.0`.
 
 ## Design decisions and trade-offs
 

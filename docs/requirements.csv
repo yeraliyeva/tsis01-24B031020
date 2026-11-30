@@ -16,7 +16,7 @@ NFR-03,NFR,,"Accessibility: semantic landmarks, one h1 per page, alt text or ari
 NFR-04,NFR,,"Privacy: no phone number, home address, grades, documents, private photos, trackers or third-party cookies; only the language choice is stored in the browser",high,1
 NFR-05,NFR,,"Security: the site is served only over HTTPS with no http:// assets, the repository has no secrets, and form input is never inserted into the page as HTML",high,2
 NFR-06,NFR,,"Performance: no build step and no external requests; each page with its CSS and JS stays under 200 KB",medium,2
-NFR-07,NFR,,"Maintainability: one shared stylesheet, one shared script and one translation file; adding a sentence means adding one key in three languages",medium,1
+NFR-07,NFR,,"Maintainability: one shared stylesheet, two shared scripts (i18n.js, site.js) and one translation file; adding a sentence means adding one key in three languages",medium,1
 NFR-08,NFR,,"Compatibility: works in current Chrome, Firefox and Safari; Kazakh letters (ә ғ қ ң ө ұ ү һ і) render correctly with UTF-8",medium,2
 US-01,US,FR-02,"As a visitor I want to read the site in Kazakh, Russian or English so that I understand it in my own language",high,1
 AC-01,AC,US-01,"Given the Home page in English, When I press KK, Then the headings, navigation and page title are in Kazakh and <html lang> is kk",high,1

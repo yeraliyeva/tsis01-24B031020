@@ -10,10 +10,11 @@ database "localStorage\n'lang'" as LS
 Visitor -> Page : open about.html?lang=ru
 Page -> I18n : DOMContentLoaded
 I18n -> I18n : pick language:\n?lang= > localStorage > browser > "en"
-I18n -> LS : setItem("lang", "ru")
 I18n -> Strings : STRINGS.ru[key] for every [data-i18n]
 I18n -> Page : set textContent / attributes,\n<html lang="ru">, <title>, meta description
 I18n -> Page : add ?lang=ru to internal links,\nmark RU button aria-pressed="true"
+
+note right of I18n : nothing is stored yet:\nonly a button click is remembered
 
 == Visitor presses KK ==
 Visitor -> Page : click [data-testid="lang-kk"]

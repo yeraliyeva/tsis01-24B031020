@@ -19,7 +19,7 @@ Every visible sentence lives once in `src/i18n/strings.js`, under the same key f
 | 404 page | Error title, explanation, link home | yes | yes | yes | Written by me |
 | Decorative illustrations | Inline SVG shapes (paper, leaf, dots) | n/a | n/a | n/a | Drawn by me in SVG, no external source |
 | Fonts | System serif and sans-serif stacks only, nothing downloaded | n/a | n/a | n/a | Operating system fonts |
-| Favicon | Inline SVG letter "A" | n/a | n/a | n/a | Drawn by me |
+| Favicon | `favicon.png`, a 32 px terracotta circle generated with a few lines of Python | n/a | n/a | n/a | Made by me |
 
 There are no photographs, certificates, logos of other organisations or third-party icons on the site. Reused code is listed in [LICENSES.md](../LICENSES.md).
 
@@ -32,14 +32,14 @@ There are no photographs, certificates, logos of other organisations or third-pa
 | Previous high school (name and city only) | public | Required; city level is broad enough |
 | Completed subjects | public | Required; names and short descriptions only |
 | Grades, GPA, transcripts, diplomas | omitted | Forbidden by the brief and not needed |
-| Student ID number | omitted from the site | Appears only in the repository name and submission files required by the course |
+| Student ID number | public (repository name only) | The course requires the repository name `tsis01-24B031020`, and the Projects page links to it. The ID is not written in any page text. I accept this; the ID alone gives no access to anything |
 | Hobbies, achievements, activities | public | Only things I am happy to talk about in an interview |
 | Public email address | public | A separate address used only for this site |
 | GitHub profile | public | Already public |
 | Personal email, phone number, home address, date of birth | omitted | Not needed for contact; easy to misuse |
 | Photos of me | omitted | I prefer not to publish my face; no authenticated area exists to protect them |
 | Photos or names of friends, teammates, teachers | omitted | I did not ask for permission, so none are published |
-| Course group name | private | Only in `submission.json` for the teacher, not on the site |
+| Course group name | public in `submission.json` only | The course requires it in `submission.json`, which is in the public repository. It is not shown on the site and is not sensitive |
 
 ## Permissions
 
@@ -59,4 +59,4 @@ The site does not mention or show any other person by name or photo, so no permi
 
 ## Contact method
 
-The Contact page shows a public email address and my GitHub profile. The contact form does not send anything by itself: after validation it opens the visitor's mail app with a prepared message, and the visitor decides whether to send it. That means the site stores no messages, needs no database and has no server code that could leak data. The only thing kept in the browser is the chosen language (`localStorage`), and the privacy statement says so.
+The Contact page shows a public email address and my GitHub profile. The contact form does not send anything by itself: after validation it opens the visitor's mail app with a prepared message, and the visitor decides whether to send it. That means the site stores no messages, needs no database and has no server code that could leak data. The only thing kept in the browser is the language the visitor chose with a button (`localStorage`), and the privacy statement says so.
