@@ -88,7 +88,7 @@ def run_harness(chrome):
         server.shutdown()
         server.server_close()
 
-    found = re.search(r'<pre id="results">(.+?)</pre>', dom, re.DOTALL)
+    found = re.search(r'<pre id="results">(\[.*?)</pre>', dom, re.DOTALL)
     if not found:
         raise RuntimeError("the harness did not finish: no results in the page")
     return json.loads(html.unescape(found.group(1)))
