@@ -215,3 +215,6 @@ textarea { resize: vertical; }
   }
   .reveal.visible { opacity: 1; transform: none; }
 }
+
+/* Home: four topic cards fit in one row on a laptop */
+.grid.topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }

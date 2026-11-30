@@ -38,12 +38,13 @@ Terminology (keep translations consistent):
 
 | en | ru | kk |
 | --- | --- | --- |
+| Home | Главная | Басты бет |
 | About | Обо мне | Мен туралы |
-| Activities | Занятия | Іс-шаралар |
+| Activities | Увлечения | Белсенділік |
 | Projects | Проекты | Жобалар |
 | Contact | Контакты | Байланыс |
-| Completed subjects | Пройденные предметы | Өтілген пәндер |
-| Future plans | Планы | Болашақ жоспарлар |
+| Completed subjects | Пройденные предметы | Оқыған пәндерім |
+| Plans | Планы | Жоспарлар |
 
 ## Acceptance criteria
 
