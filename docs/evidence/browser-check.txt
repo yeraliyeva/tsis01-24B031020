@@ -1,4 +1,4 @@
-Browser check, 2026-11-30 17:23
+Browser check, 2026-11-30 17:28
 
 PASS  AC-01  <html lang> is kk
 PASS  AC-01  page title changes to Kazakh
@@ -159,6 +159,8 @@ PASS  AC-03  projects.html ru 1280px: no horizontal scrolling
 PASS  I18N   projects.html en 1280px: language applied
 PASS  I18N   projects.html en 1280px: no empty translated text
 PASS  AC-03  projects.html en 1280px: no horizontal scrolling
+PASS  F-03   long message: Kazakh "too long" error is shown
+PASS  F-03   long message: no mail draft is opened
 PASS  AC-07  empty form: Russian "message required" error is shown
 PASS  AC-07  empty form: no mail draft is opened
 PASS  AC-07  empty form: status text stays empty
@@ -173,4 +175,4 @@ INFO  AC-08  mailto link -- mailto:owner@example.com?subject=%D0%A1%D0%BE%D0%BE%
 PASS  AC-08  status text says the mail app should open
 WARN  AC-08  contact.email is not a real address yet -- [[FACT:EMAIL]]
 
-170 passed, 0 failed, 1 warning(s)
+172 passed, 0 failed, 1 warning(s)

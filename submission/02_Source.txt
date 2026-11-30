@@ -1,2 +1,4 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/yeraliyeva/tsis01-24B031020
+Release tag: v1.0
+Vibe platform: Claude Code (CLI, model Sonnet 5.5) — the AI worked directly in this repository, so the repository above is also the vibe platform project. All prompts and responses: ai/exchange-01.md ... exchange-06.md
+Vibe platform project: https://github.com/yeraliyeva/tsis01-24B031020

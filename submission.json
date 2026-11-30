@@ -1,17 +1,22 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
+  "student_id": "24B031020",
+  "full_name": "Yeraliyeva Anel",
+  "group": "[[FACT:GROUP]]",
   "site_url": "https://",
-  "repo_url": "https://github.com/",
+  "repo_url": "https://github.com/yeraliyeva/tsis01-24B031020",
   "release_tag": "v1.0",
-  "vibe_platform": "",
-  "vibe_project_url": "",
+  "vibe_platform": "Claude Code (CLI)",
+  "vibe_project_url": "https://github.com/yeraliyeva/tsis01-24B031020",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Contact form opens the visitor's mail app (mailto:); visitors without a configured mail app must copy the address shown on the page",
+    "InfinityFree free plan: anti-bot browser check on first visit, hit limits, no server-side mail",
+    "Search engines mostly see the English fallback text; Kazakh and Russian are applied by JavaScript",
+    "Without JavaScript the site shows English only and the mobile menu stays expanded"
+  ]
 }
