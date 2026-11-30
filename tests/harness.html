@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Browser test harness</title>
+  <!-- Opened by tests/browser_check.py. It loads site pages in iframes of the same origin,
+       uses them like a visitor would, and writes the results as JSON into <pre id="results">. -->
+</head>
+<body>
+<pre id="results"></pre>
+<script>
+'use strict';
+
+const LANGS = ['kk', 'ru', 'en'];
+const MOBILE = 375;
+const DESKTOP = 1280;
+// Python passes the list of pages: harness.html?pages=index.html,about.html,...
+const PAGES = new URLSearchParams(location.search).get('pages').split(',');
+
+const results = [];
+
+function add(status, id, name, detail) {
+  results.push({ status, id, name, detail: detail || '' });
+}
+
+function check(id, name, passed, detail) {
+  add(passed ? 'PASS' : 'FAIL', id, name, passed ? '' : detail);
+}
+
+function pause(ms = 50) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+// Resolves at the next load of the frame, or fails after 5 seconds.
+function nextLoad(frame) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('page did not load')), 5000);
+    frame.addEventListener('load', () => { clearTimeout(timer); resolve(); }, { once: true });
+  });
+}
+
+// Fails loudly if the page or its scripts are missing, so no check passes on a broken page.
+function requireSite(frame) {
+  if (!frame.contentWindow.I18N) {
+    throw new Error('site scripts did not run on ' + frame.contentWindow.location.pathname);
+  }
+}
+
+async function openPage(url, width) {
+  const frame = document.createElement('iframe');
+  frame.style.width = width + 'px';
+  frame.style.height = '800px';
+  frame.style.border = '0';
+  const loaded = nextLoad(frame);
+  frame.src = '/' + url;
+  document.body.append(frame);
+  await loaded;
+  requireSite(frame);
+  return frame;
+}
+
+// Short names for looking inside a frame.
+const doc = (frame) => frame.contentDocument;
+const strings = (frame) => frame.contentWindow.STRINGS;
+const byTestId = (frame, id) => doc(frame).querySelector('[data-testid="' + id + '"]');
+const isVisible = (el) => el.checkVisibility({ visibilityProperty: true });
+const navLinks = (frame) => [...doc(frame).querySelectorAll('nav a')];
+
+async function chooseLanguage(frame, lang) {
+  byTestId(frame, 'lang-' + lang).click();
+  await pause();
+}
+
+// AC-01: pressing KK translates headings, navigation, title and <html lang>.
+async function testKazakh() {
+  const frame = await openPage('index.html?lang=en', DESKTOP);
+  const titleBefore = doc(frame).title;
+  await chooseLanguage(frame, 'kk');
+  const kk = strings(frame).kk;
+
+  const htmlLang = doc(frame).documentElement.lang;
+  check('AC-01', '<html lang> is kk', htmlLang === 'kk', 'lang = ' + htmlLang);
+
+  const title = doc(frame).title;
+  check('AC-01', 'page title changes to Kazakh',
+    title !== titleBefore && title === kk['page.home.title'], 'title = ' + title);
+
+  const nav = doc(frame).querySelector('nav').textContent;
+  check('AC-01', 'navigation text is Kazakh', nav.includes('Жобалар'), 'nav = ' + nav.trim());
+
+  const wrong = [...doc(frame).querySelectorAll('h1[data-i18n], h2[data-i18n], h3 [data-i18n], h3[data-i18n]')]
+    .filter((el) => el.textContent !== kk[el.dataset.i18n])
+    .map((el) => el.dataset.i18n);
+  check('AC-01', 'headings are Kazakh', wrong.length === 0, 'not translated: ' + wrong.join(', '));
+  frame.remove();
+}
+
+// AC-02: the RU choice follows the visitor to the Projects page.
+async function testLanguageIsKept() {
+  const frame = await openPage('index.html?lang=en', DESKTOP);
+  await chooseLanguage(frame, 'ru');
+  const link = navLinks(frame).find((a) => a.getAttribute('href').startsWith('projects.html'));
+  const href = link ? link.getAttribute('href') : '(no link)';
+  check('AC-02', 'menu link to Projects carries ?lang=ru',
+    href === 'projects.html?lang=ru', 'href = ' + href);
+
+  // Follow the link as a visitor would.
+  const loaded = nextLoad(frame);
+  link.click();
+  await loaded;
+  requireSite(frame);
+  const path = frame.contentWindow.location.pathname;
+  const clickedOk = path === '/projects.html' && doc(frame).documentElement.lang === 'ru' &&
+    doc(frame).title === strings(frame).ru['page.projects.title'];
+  check('AC-02', 'Projects opened from the menu is Russian', clickedOk,
+    path + ', lang = ' + doc(frame).documentElement.lang + ', title = ' + doc(frame).title);
+  frame.remove();
+
+  // Store English first, so that only ?lang=ru in the address can make the page Russian.
+  localStorage.setItem('lang', 'en');
+  const direct = await openPage('projects.html?lang=ru', DESKTOP);
+  const lang = doc(direct).documentElement.lang;
+  check('AC-02', 'projects.html?lang=ru has lang="ru"', lang === 'ru', 'lang = ' + lang);
+  check('AC-02', 'projects.html?lang=ru has the Russian title',
+    doc(direct).title === strings(direct).ru['page.projects.title'], 'title = ' + doc(direct).title);
+  direct.remove();
+
+  // And without ?lang= the stored choice is used (FR-03).
+  localStorage.setItem('lang', 'ru');
+  const stored = await openPage('about.html', DESKTOP);
+  check('AC-02', 'stored choice is used when the address has no ?lang=',
+    doc(stored).documentElement.lang === 'ru', 'lang = ' + doc(stored).documentElement.lang);
+  stored.remove();
+}
+
+// AC-03: the mobile menu on every page.
+async function testMobileMenu(page) {
+  const frame = await openPage(page + '?lang=en', MOBILE);
+  const button = byTestId(frame, 'menu');
+  const visibleLinks = () => navLinks(frame).filter(isVisible).length;
+
+  check('AC-03', page + ' 375px: menu button visible', isVisible(button), 'button is hidden');
+  check('AC-03', page + ' 375px: navigation hidden before the click',
+    visibleLinks() === 0, visibleLinks() + ' links visible');
+  button.click();
+  await pause();
+  const expanded = button.getAttribute('aria-expanded');
+  check('AC-03', page + ' 375px: aria-expanded="true" after the click',
+    expanded === 'true', 'aria-expanded = ' + expanded);
+  check('AC-03', page + ' 375px: 5 navigation links visible after the click',
+    visibleLinks() === 5, visibleLinks() + ' links visible');
+  frame.remove();
+}
+
+function checkNoSideScroll(frame, label) {
+  const root = doc(frame).documentElement;
+  check('AC-03', label + ': no horizontal scrolling', root.scrollWidth <= root.clientWidth,
+    'scrollWidth ' + root.scrollWidth + ' > clientWidth ' + root.clientWidth);
+}
+
+// Every page, every language, both widths: no side scrolling and no empty visible text.
+async function testAllPages() {
+  for (const page of PAGES) {
+    for (const width of [MOBILE, DESKTOP]) {
+      const frame = await openPage(page, width);
+      for (const lang of LANGS) {
+        await chooseLanguage(frame, lang);
+        const label = page + ' ' + lang + ' ' + width + 'px';
+        const htmlLang = doc(frame).documentElement.lang;
+        check('I18N', label + ': language applied', htmlLang === lang, 'lang = ' + htmlLang);
+
+        const empty = [...doc(frame).querySelectorAll('[data-i18n]')]
+          .filter((el) => isVisible(el) && !el.textContent.trim())
+          .map((el) => el.dataset.i18n);
+        check('I18N', label + ': no empty translated text', empty.length === 0,
+          'empty: ' + empty.join(', '));
+
+        checkNoSideScroll(frame, label);
+
+        // The open menu must fit on the small screen too.
+        if (width === MOBILE) {
+          byTestId(frame, 'menu').click();
+          await pause();
+          checkNoSideScroll(frame, label + ' menu open');
+          byTestId(frame, 'menu').click();
+        }
+      }
+      frame.remove();
+    }
+  }
+}
+
+// Records every mailto: navigation the page starts and cancels it, so no mail app opens.
+// location.href cannot be replaced by a test, but the browser's Navigation API reports
+// each navigation before it happens. This is why contact.js needs no test hook.
+function watchMailto(frame) {
+  const opened = [];
+  frame.contentWindow.navigation.addEventListener('navigate', (event) => {
+    if (event.destination.url.startsWith('mailto:')) {
+      opened.push(event.destination.url);
+      event.preventDefault();
+    }
+  });
+  return opened;
+}
+
+async function submitForm(frame, values) {
+  for (const [id, value] of Object.entries(values)) {
+    const field = doc(frame).getElementById(id);
+    field.value = value;
+    field.dispatchEvent(new frame.contentWindow.Event('input', { bubbles: true }));
+  }
+  doc(frame).querySelector('#contact-form [type="submit"]').click();
+  await pause(200);
+}
+
+// AC-07: invalid input shows Russian messages and opens no mail draft.
+async function testFormErrors() {
+  const cases = [
+    ['empty form', { name: '', email: '', message: '' }],
+    ['only the message empty', { name: 'Test Visitor', email: 'visitor@example.com', message: '' }],
+  ];
+  for (const [label, values] of cases) {
+    const frame = await openPage('contact.html?lang=en', DESKTOP);
+    await chooseLanguage(frame, 'ru');
+    const opened = watchMailto(frame);
+    await submitForm(frame, values);
+
+    const shown = doc(frame).getElementById('message-error');
+    const expected = strings(frame).ru['error.message.required'];
+    check('AC-07', label + ': Russian "message required" error is shown',
+      isVisible(shown) && shown.textContent === expected, 'shown: "' + shown.textContent + '"');
+    check('AC-07', label + ': no mail draft is opened', opened.length === 0, opened.join(', '));
+    const status = doc(frame).getElementById('form-status').textContent;
+    check('AC-07', label + ': status text stays empty', status === '', 'status: ' + status);
+    frame.remove();
+  }
+}
+
+// AC-08: valid input opens a mailto: link with recipient, subject and body.
+async function testMailDraft() {
+  const frame = await openPage('contact.html?lang=ru', DESKTOP);
+  const ru = strings(frame).ru;
+  const realAddress = ru['contact.email'];
+  // A sample address, set only in this test frame, so the check works before the real one is typed.
+  const address = 'owner@example.com';
+  ru['contact.email'] = address;
+
+  // Characters that break a mailto: link if they are not encoded.
+  const values = {
+    name: 'Test Visitor',
+    email: 'visitor@example.com',
+    message: 'Сәлем! A & B = 100%? #1\nSecond line: ә ғ қ ң ө ұ ү һ і',
+  };
+  const opened = watchMailto(frame);
+  await submitForm(frame, values);
+
+  check('AC-08', 'exactly one mail draft is opened', opened.length === 1,
+    opened.length + ' mailto: navigations');
+  if (opened.length === 1) {
+    const url = new URL(opened[0]);
+    const recipient = url.pathname;
+    const subject = url.searchParams.get('subject');
+    const body = url.searchParams.get('body');
+    const wantedSubject = ru['mail.subject'] + ': ' + values.name;
+    const wantedBody = (values.message + '\n\n' + values.name + ' <' + values.email + '>')
+      .replace(/\n/g, '\r\n');
+    check('AC-08', 'recipient is the contact address', recipient === address,
+      'recipient = ' + recipient);
+    check('AC-08', 'subject is the translated subject and the name', subject === wantedSubject,
+      'subject = ' + subject);
+    check('AC-08', 'body has the message, name and email', body === wantedBody,
+      'body = ' + JSON.stringify(body));
+    add('INFO', 'AC-08', 'mailto link', opened[0]);
+  }
+  const status = doc(frame).getElementById('form-status').textContent;
+  check('AC-08', 'status text says the mail app should open', status === ru['form.opened'],
+    'status: ' + status);
+
+  if (!/^[^\s@\[\]]+@[^\s@\[\]]+\.[^\s@\[\]]+$/.test(realAddress)) {
+    add('WARN', 'AC-08', 'contact.email is not a real address yet', realAddress);
+  }
+  frame.remove();
+}
+
+// A crash in one test is reported as a failure and the other tests still run.
+async function run(id, test) {
+  try {
+    await test();
+  } catch (error) {
+    check(id, 'test could not finish', false, error.message);
+    document.querySelectorAll('iframe').forEach((frame) => frame.remove());
+  }
+}
+
+async function main() {
+  await run('AC-01', testKazakh);
+  await run('AC-02', testLanguageIsKept);
+  for (const page of PAGES) await run('AC-03', () => testMobileMenu(page));
+  await run('I18N', testAllPages);
+  await run('AC-07', testFormErrors);
+  await run('AC-08', testMailDraft);
+  document.getElementById('results').textContent = JSON.stringify(results);
+}
+
+main();
+</script>
+</body>
+</html>

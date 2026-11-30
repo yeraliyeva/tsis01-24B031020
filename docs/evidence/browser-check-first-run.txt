@@ -1,0 +1,15 @@
+$ python3 tests/browser_check.py   (2026-11-30, first run)
+Traceback (most recent call last):
+  File "./tests/browser_check.py", line 125, in <module>
+    sys.exit(main())
+  File "./tests/browser_check.py", line 100, in main
+    results = run_harness(chrome)
+  File "./tests/browser_check.py", line 94, in run_harness
+    return json.loads(html.unescape(found.group(1)))
+  File "<python3.9>/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "<python3.9>/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "<python3.9>/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
