@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activities — Anel Yeraliyeva</title>
+  <meta name="description" content="Hobbies, achievements and extracurricular activities of Anel Yeraliyeva.">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="i18n/strings.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body data-page="activities">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="index.html" data-i18n="site.name">Anel Yeraliyeva</a>
+      <button class="menu-button" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-menu">
+        <span aria-hidden="true">☰</span>
+        <span data-i18n="menu">Menu</span>
+      </button>
+      <div class="site-menu" id="site-menu">
+        <nav aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="activities.html" aria-current="page" data-i18n="nav.activities">Activities</a></li>
+            <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="languages" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.group">
+          <button type="button" data-testid="lang-kk" data-lang="kk" title="Қазақша" aria-pressed="false">KK</button>
+          <button type="button" data-testid="lang-ru" data-lang="ru" title="Русский" aria-pressed="false">RU</button>
+          <button type="button" data-testid="lang-en" data-lang="en" title="English" aria-pressed="true">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <h1 data-i18n="activities.heading">Activities</h1>
+
+    <section data-section="activities">
+      <div class="grid">
+        <article class="card">
+          <h2 data-i18n="activities.hobbies">Hobbies</h2>
+          <ul>
+            <li data-i18n="hobby.1">[[FACT:HOBBY_1]]</li>
+            <li data-i18n="hobby.2">[[FACT:HOBBY_2]]</li>
+            <li data-i18n="hobby.3">[[FACT:HOBBY_3]]</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2 data-i18n="activities.achievements">Achievements</h2>
+          <ul>
+            <li data-i18n="achievement.1">[[FACT:ACHIEVEMENT_1]]</li>
+            <li data-i18n="achievement.2">[[FACT:ACHIEVEMENT_2]]</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h2 data-i18n="activities.extra">Extracurricular activities</h2>
+          <ul>
+            <li data-i18n="extra.1">[[FACT:EXTRA_1]]</li>
+            <li data-i18n="extra.2">[[FACT:EXTRA_2]]</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer.line">© 2026 Anel Yeraliyeva</p>
+      <p>
+        <a href="contact.html#privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="https://github.com/yeraliyeva" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

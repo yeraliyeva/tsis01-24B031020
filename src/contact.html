@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Anel Yeraliyeva</title>
+  <meta name="description" content="How to contact Anel Yeraliyeva and what happens with your data.">
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="i18n/strings.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="site-name" href="index.html" data-i18n="site.name">Anel Yeraliyeva</a>
+      <button class="menu-button" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-menu">
+        <span aria-hidden="true">☰</span>
+        <span data-i18n="menu">Menu</span>
+      </button>
+      <div class="site-menu" id="site-menu">
+        <nav aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+          <ul>
+            <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="activities.html" data-i18n="nav.activities">Activities</a></li>
+            <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="languages" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.group">
+          <button type="button" data-testid="lang-kk" data-lang="kk" title="Қазақша" aria-pressed="false">KK</button>
+          <button type="button" data-testid="lang-ru" data-lang="ru" title="Русский" aria-pressed="false">RU</button>
+          <button type="button" data-testid="lang-en" data-lang="en" title="English" aria-pressed="true">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <h1 data-i18n="contact.heading">Contact</h1>
+
+    <section data-section="contact">
+      <div class="grid contact-grid">
+        <article class="card">
+          <h2 data-i18n="contact.links">Where to find me</h2>
+          <dl>
+            <dt data-i18n="contact.emailLabel">Email</dt>
+            <dd data-i18n="contact.email">[[FACT:EMAIL]]</dd>
+            <dt data-i18n="contact.githubLabel">GitHub</dt>
+            <dd><a href="https://github.com/yeraliyeva" rel="noopener noreferrer">github.com/yeraliyeva</a></dd>
+            <dt data-i18n="contact.linkedinLabel">LinkedIn</dt>
+            <!-- When you fill in LinkedIn, use the full https:// address and also add it here as href. -->
+            <dd><a rel="noopener noreferrer" data-i18n="contact.linkedin" data-i18n-attr="href:contact.linkedin">[[FACT:LINKEDIN]]</a></dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h2 data-i18n="form.heading">Write a message</h2>
+          <p data-i18n="form.intro">The button opens your mail app with the message filled in. All fields are required.</p>
+          <form id="contact-form">
+            <div class="field">
+              <label for="name" data-i18n="form.name">Name</label>
+              <input type="text" id="name" name="name" required maxlength="100" autocomplete="name" aria-describedby="name-error" placeholder="Your name" data-i18n-attr="placeholder:form.namePlaceholder">
+              <p class="error" id="name-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="email" data-i18n="form.email">Your email</label>
+              <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" aria-describedby="email-error" placeholder="name@example.com" data-i18n-attr="placeholder:form.emailPlaceholder">
+              <p class="error" id="email-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="message" data-i18n="form.message">Message</label>
+              <textarea id="message" name="message" required rows="6" maxlength="1000" aria-describedby="message-error" placeholder="What would you like to say?" data-i18n-attr="placeholder:form.messagePlaceholder"></textarea>
+              <p class="error" id="message-error" aria-live="polite"></p>
+            </div>
+            <!-- Enabled by contact.js, so the form is never submitted without validation. -->
+            <button class="button" type="submit" data-i18n="form.send" disabled>Send</button>
+            <p id="form-status" role="status"></p>
+          </form>
+          <noscript>
+            <p data-i18n="form.noscript">The form needs JavaScript. You can write to the email address shown on this page.</p>
+          </noscript>
+        </article>
+      </div>
+    </section>
+
+    <section data-section="privacy" id="privacy">
+      <div class="card">
+        <h2 data-i18n="privacy.heading">Privacy</h2>
+        <p data-i18n="privacy.storage">This site stores only one thing in your browser: your language choice. Its code sets no cookies and uses no analytics or trackers.</p>
+        <p data-i18n="privacy.mail">The contact form sends nothing to this site. Your message goes through your own mail app, and you decide whether to send it.</p>
+        <p data-i18n="privacy.host">The site is hosted on InfinityFree, which may keep ordinary server logs and set its own technical cookies.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p data-i18n="footer.line">© 2026 Anel Yeraliyeva</p>
+      <p>
+        <a href="contact.html#privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="https://github.com/yeraliyeva" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
