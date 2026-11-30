@@ -104,6 +104,9 @@ section { margin-bottom: 3.5rem; }
   cursor: pointer;
 }
 .languages button[aria-pressed="true"] {
+  /* underline too, so the active language survives forced-colors mode (review F-09) */
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
   border-color: var(--accent);
   background: var(--accent);
   color: var(--card);

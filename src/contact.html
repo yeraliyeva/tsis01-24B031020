@@ -24,7 +24,7 @@
         <span data-i18n="menu">Menu</span>
       </button>
       <div class="site-menu" id="site-menu">
-        <nav aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+        <nav aria-label="Main" data-i18n-attr="aria-label:nav.label">
           <ul>
             <li><a href="index.html" data-i18n="nav.home">Home</a></li>
             <li><a href="about.html" data-i18n="nav.about">About</a></li>
@@ -34,9 +34,9 @@
           </ul>
         </nav>
         <div class="languages" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.group">
-          <button type="button" data-testid="lang-kk" data-lang="kk" title="Қазақша" aria-pressed="false">KK</button>
-          <button type="button" data-testid="lang-ru" data-lang="ru" title="Русский" aria-pressed="false">RU</button>
-          <button type="button" data-testid="lang-en" data-lang="en" title="English" aria-pressed="true">EN</button>
+          <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" title="Қазақша" aria-pressed="false">KK</button>
+          <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" title="Русский" aria-pressed="false">RU</button>
+          <button type="button" data-testid="lang-en" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
         </div>
       </div>
     </div>
@@ -84,7 +84,9 @@
             <p id="form-status" role="status"></p>
           </form>
           <noscript>
-            <p data-i18n="form.noscript">The form needs JavaScript. You can write to the email address shown on this page.</p>
+            <p lang="kk">Форма үшін JavaScript қажет. Осы бетте көрсетілген мекенжайға хат жаза аласыз.</p>
+            <p lang="ru">Для формы нужен JavaScript. Вы можете написать на адрес, указанный на этой странице.</p>
+            <p lang="en">The form needs JavaScript. You can write to the email address shown on this page.</p>
           </noscript>
         </article>
       </div>
