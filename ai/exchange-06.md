@@ -152,7 +152,7 @@ All 16 findings were checked against the code. 12 accepted, 3 corrected, 1 rejec
 
 ## Problems found
 
-- F-06 (HSTS) would be risky on InfinityFree's free certificate, which has to be renewed manually: a late renewal plus HSTS makes the site unreachable. Rejected for now.
+- F-06 (HSTS) would be risky on InfinityFree's short-lived free certificate, whose renewal goes through their panel: a late renewal plus HSTS makes the site unreachable. Rejected for now.
 - F-02 suggested preferring storage over `?lang=` on history reloads, which would break shared links and my AC-02 logic. I took only the back/forward-cache part.
 - F-05 and F-14 pointed at real issues but proposed fixes that conflict with course rules (repository name, `submission.json`) or with how `contact.js` reads the address, so I corrected them differently.
 - It noticed my uncommitted docs (deployment plan, submission files) while it was reading and said clearly that it had not written them. That was true: I was writing them at the same time.
