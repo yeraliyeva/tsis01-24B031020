@@ -9,17 +9,19 @@
   const button = document.querySelector('[data-testid="menu"]');
   const menu = document.getElementById(button.getAttribute('aria-controls'));
 
+  function isOpen() {
+    return button.getAttribute('aria-expanded') === 'true';
+  }
+
   function setMenu(open) {
     button.setAttribute('aria-expanded', String(open));
     menu.classList.toggle('open', open);
   }
 
-  button.addEventListener('click', () => {
-    setMenu(button.getAttribute('aria-expanded') !== 'true');
-  });
+  button.addEventListener('click', () => setMenu(!isOpen()));
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+    if (event.key === 'Escape' && isOpen()) {
       setMenu(false);
       button.focus();
     }

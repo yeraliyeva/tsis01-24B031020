@@ -12,9 +12,12 @@
     return '';
   }
 
+  function isMarkedInvalid(field) {
+    return field.getAttribute('aria-invalid') === 'true';
+  }
+
   // Sets the localized message on the field and shows it below. Returns true if valid.
   function validate(field) {
-    field.setCustomValidity(''); // clear the old message before reading validity again
     const key = errorKey(field);
     field.setCustomValidity(key ? window.I18N.t(key) : '');
     field.setAttribute('aria-invalid', String(!field.validity.valid));
@@ -47,13 +50,13 @@
   fields.forEach((field) => {
     field.addEventListener('input', () => {
       status.textContent = '';
-      if (field.getAttribute('aria-invalid') === 'true') validate(field);
+      if (isMarkedInvalid(field)) validate(field);
     });
   });
 
   // Keep visible messages in the selected language.
   document.addEventListener('i18n:change', () => {
-    fields.filter((field) => field.getAttribute('aria-invalid') === 'true').forEach(validate);
+    fields.filter(isMarkedInvalid).forEach(validate);
     if (status.textContent) status.textContent = window.I18N.t('form.opened');
   });
 

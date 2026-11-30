@@ -3,6 +3,7 @@
   'use strict';
 
   const LANGS = ['kk', 'ru', 'en'];
+  const buttons = document.querySelectorAll('[data-lang]');
   let current = 'en';
 
   // Storage can be blocked, so every access is guarded.
@@ -74,7 +75,7 @@
     document.title = t('page.' + page + '.title');
     document.querySelector('meta[name="description"]').content = t('page.' + page + '.description');
 
-    document.querySelectorAll('[data-lang]').forEach((button) => {
+    buttons.forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
     });
 
@@ -83,10 +84,10 @@
     document.dispatchEvent(new CustomEvent('i18n:change'));
   }
 
-  document.querySelectorAll('[data-lang]').forEach((button) => {
+  buttons.forEach((button) => {
     button.addEventListener('click', () => apply(button.dataset.lang));
   });
 
-  window.I18N = { t, apply };
+  window.I18N = { t };
   apply(pick());
 })();

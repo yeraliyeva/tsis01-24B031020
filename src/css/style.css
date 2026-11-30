@@ -1,4 +1,4 @@
-/* Design tokens */
+/* Design tokens; ru and kk get fonts with wide Cyrillic coverage, so headings do not mix typefaces */
 :root {
   --paper: #faf6ef;
   --card: #fffdf8;
@@ -12,17 +12,13 @@
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-/* Fonts with wide Cyrillic coverage, so Kazakh headings do not mix typefaces */
 :root:lang(ru),
 :root:lang(kk) {
   --serif: "Times New Roman", "Noto Serif", serif;
 }
 
-/* Base */
-*, *::before, *::after { box-sizing: border-box; }
-
+/* Base: elements and page layout (box-sizing and the body margin reset come from normalize.css) */
 body {
-  margin: 0;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -49,7 +45,6 @@ a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-/* Layout */
 .wrap { width: 100%; max-width: 66rem; margin: 0 auto; padding-left: 1.25rem; padding-right: 1.25rem; }
 main { flex: 1; padding-top: 3rem; padding-bottom: 2rem; }
 main:focus { outline: none; }
@@ -63,14 +58,17 @@ section { margin-bottom: 3.5rem; }
 }
 .skip-link:focus { left: 0.5rem; top: 0.5rem; z-index: 1; }
 
-/* Header */
+/* Header: site name, navigation, language and menu buttons */
 .site-header { border-bottom: 1px solid var(--line); }
-.header-row {
+.header-row,
+.site-menu {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: 0.75rem 1.5rem;
+}
+.header-row {
+  justify-content: space-between;
   padding-top: 1rem;
   padding-bottom: 1rem;
 }
@@ -81,7 +79,6 @@ section { margin-bottom: 3.5rem; }
   color: var(--ink);
   text-decoration: none;
 }
-.site-menu { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 .site-menu ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
 .site-menu nav a { display: inline-block; padding: 0.4rem 0; color: var(--ink); text-decoration: none; }
 .site-menu nav a:hover { color: var(--accent); }
@@ -113,12 +110,14 @@ section { margin-bottom: 3.5rem; }
 }
 .menu-button { display: none; }
 
-/* Cards */
+/* Cards and page content, including the Home hero and its drawing */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
   gap: 1.25rem;
 }
+/* Narrower columns, so the four Home topic cards fit in one row on a laptop */
+.grid.topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .card {
   min-width: 0;
   padding: 1.5rem;
@@ -130,6 +129,7 @@ section { margin-bottom: 3.5rem; }
 .card ul { margin-top: 0; padding-left: 1.2rem; }
 .card li { margin-bottom: 0.5rem; }
 .card li::marker { color: var(--accent); }
+.topic { border-top: 3px solid var(--accent); }
 
 dl { margin: 0; }
 dt { color: var(--muted); font-size: 0.9rem; }
@@ -138,7 +138,6 @@ dd { margin: 0 0 0.75rem; }
 .lead { font-size: 1.25rem; }
 .muted { color: var(--muted); }
 
-/* Home */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 15rem;
@@ -152,9 +151,8 @@ dd { margin: 0 0 0.75rem; }
 .art-line { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-linecap: round; }
 .art-leaf { fill: #b9bf96; }
 .art-dot { fill: var(--accent); }
-.topic { border-top: 3px solid var(--accent); }
 
-/* Contact form */
+/* Forms: the contact form and the button style (also used on the 404 page) */
 .contact-grid { align-items: start; }
 .field { margin-bottom: 0.75rem; }
 label { display: block; margin-bottom: 0.25rem; }
@@ -206,7 +204,7 @@ textarea { resize: vertical; }
   .site-menu nav a { display: block; }
 }
 
-/* Reveal on scroll */
+/* Motion: reveal on scroll, only on screens and when the visitor allows animation */
 @media screen and (prefers-reduced-motion: no-preference) {
   .reveal {
     opacity: 0;
@@ -215,6 +213,3 @@ textarea { resize: vertical; }
   }
   .reveal.visible { opacity: 1; transform: none; }
 }
-
-/* Home: four topic cards fit in one row on a laptop */
-.grid.topics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
