@@ -29,12 +29,12 @@ A small multi-page static website with five pages:
 | `projects.html` Projects | `projects`, `plans` |
 | `contact.html` Contact | `contact`, `privacy` |
 
-Plus a translated `404.html`. All text exists in Kazakh, Russian and English. The contact form validates input and opens the visitor's mail app.
+Plus a translated `404.html`. All text exists in Kazakh, Russian and English. The contact form validates input and opens a pre-filled issue in the site's public GitHub repository, with a clear warning that the message will be public.
 
 ## Constraints
 
 - Hosting is InfinityFree with a free subdomain and its free SSL certificate. Nothing can be bought, including domains or AI subscriptions.
-- InfinityFree serves files from `htdocs`; there is no build pipeline, and PHP `mail()` is not available on the free plan, so the form uses `mailto:`.
+- InfinityFree serves files from `htdocs`; there is no build pipeline, and PHP `mail()` is not available on the free plan, so the form cannot send mail itself (see design decision D4).
 - The repository is public from day one, so no secrets, grades, phone number, address or documents, even in history.
 - The course checker needs fixed markers: `data-testid="lang-kk|lang-ru|lang-en"`, `data-testid="menu"`, `<html lang>` updated on switch, and the eight `data-section` names.
 - I work alone and have about a week, so the design has to stay small.
@@ -45,19 +45,19 @@ Plus a translated `404.html`. All text exists in Kazakh, Russian and English. Th
 | --- | --- |
 | Translations drift apart (a key exists in one language only) | One file `src/i18n/strings.js`; an automated check fails if a key is missing or empty in any language |
 | Kazakh letters break on the hosting | UTF-8 everywhere, `<meta charset="utf-8">`, check ә ғ қ ң ө ұ ү һ і on the deployed site |
-| The `mailto:` form does nothing for someone without a mail app | The email address is also shown as plain text next to the form |
-| The published email attracts spam | Use a separate public address, not my personal one |
+| Visitors write private data into a public GitHub issue | The form intro and the privacy block say in all three languages that the message becomes public; nothing is posted until the visitor presses Submit on GitHub |
+| A visitor without a GitHub account cannot post | The GitHub profile link is shown as well; the limitation is listed in `submission.json` |
 | AI writes things about me that are not true | No personal fact goes into the site unless I typed it myself; generated text is reviewed line by line |
 | HTTPS on the free subdomain takes time | Request the free certificate in iteration 1, not on the last day |
 | Five pages drift visually | One shared stylesheet and one shared script; the checker script runs on every page |
 
 ## Exclusions
 
-No login or private area, no database, no server-side code, no blog or comments, no analytics, trackers or cookies, no photos of me or other people, no dark theme, and no custom domain (the course forbids buying one).
+No login or private area, no database, no server-side code, no blog or comments, no analytics, trackers or cookies, no photos of me or other people, no email address or LinkedIn, no dark theme, and no custom domain (the course forbids buying one).
 
 ## Requirements summary
 
-**Functional** (FR-01 to FR-11): shared navigation, language buttons on every page, persistent language with correct `<html lang>`, collapsible mobile menu, home intro, education and subjects without grades, activities in three groups, projects with safe links and plans, validated contact form with `mailto:`, contact links and privacy statement, translated 404 page.
+**Functional** (FR-01 to FR-11): shared navigation, language buttons on every page, persistent language with correct `<html lang>`, collapsible mobile menu, home intro, education and subjects without grades, activities in three groups, projects with safe links and plans, validated contact form that opens a public GitHub issue, GitHub link and privacy statement, translated 404 page.
 
 **Non-functional** (NFR-01 to NFR-08): responsiveness at 375 px, usability (two taps to anywhere), accessibility, privacy, security, performance, maintainability, browser and Kazakh-letter compatibility.
 

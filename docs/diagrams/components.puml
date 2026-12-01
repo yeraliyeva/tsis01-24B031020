@@ -15,9 +15,9 @@ node "Visitor's browser" {
   [i18n/strings.js\nSTRINGS = {kk, ru, en}] as STR
   [js/i18n.js\napply(lang), link rewriting] as I18N
   [js/site.js\nmenu, reveal animation] as SITE
-  [js/contact.js\nvalidation + mailto] as FORM
+  [js/contact.js\nvalidation + GitHub issue link] as FORM
   database "localStorage\n(lang only)" as LS
-  [Visitor's mail app] as MAIL
+  [GitHub: new issue\n(public, new tab)] as MAIL
 }
 
 node "InfinityFree (HTTPS)" {
@@ -33,7 +33,7 @@ P5 ..> FORM
 I18N --> STR : reads keys
 I18N --> LS : stores choice
 FORM --> STR : localized messages
-FORM --> MAIL : mailto: link
+FORM --> MAIL : issues/new?title=&body=
 HT --> P1 : serves files
 HTA --> HT : rules
 @enduml

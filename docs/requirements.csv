@@ -7,8 +7,8 @@ FR-05,FR,,"The Home page gives a short introduction and links to the rest of the
 FR-06,FR,,"The About page shows my education: KBTU, my major and my previous high school, plus a list of completed subjects with a one-line description each and no grades",high,1
 FR-07,FR,,"The Activities page groups hobbies, achievements and extracurricular activities under separate headings",high,1
 FR-08,FR,,"The Projects page lists projects with title, short description, my role and a link only when the link is safe to publish, and shows my future study and career plans",high,1
-FR-09,FR,,"The Contact page has a form (name, email, message) that validates input in the current language and then opens the visitor's mail app with a prepared message",high,2
-FR-10,FR,,"The Contact page shows public contact links and a short privacy statement",high,2
+FR-09,FR,,"The Contact page has a form (name, message) that validates input in the current language and then opens a pre-filled issue in the public GitHub repository of the site in a new tab",high,2
+FR-10,FR,,"The Contact page shows my public GitHub profile, warns that form messages become public GitHub issues, and has a short privacy statement",high,2
 FR-11,FR,,"An unknown URL shows a translated 404 page with a way back to Home",medium,2
 NFR-01,NFR,,"Responsiveness: no horizontal scrolling at 375 px width in any language; layout also checked at 1280 px",high,1
 NFR-02,NFR,,"Usability: every page is reachable from every other page in one click or two taps on mobile; the active page and active language are visibly marked",high,1
@@ -31,7 +31,7 @@ AC-05,AC,US-05,"Given any page, When I open Activities, Then hobbies, achievemen
 US-06,US,FR-08,"As a recruiter I want to look at projects and plans so that I can judge her skills and direction",high,1
 AC-06,AC,US-06,"Given the Projects page, When I read a project card, Then I see its title, a description and her role, and the plans block is on the same page",high,1
 US-07,US,FR-09,"As a visitor I want clear error messages in my language so that I can fix the contact form",high,2
-AC-07,AC,US-07,"Given RU is selected and the message field is empty, When I press Send, Then a Russian error message is shown and no mail draft opens",high,2
-AC-08,AC,US-07,"Given all fields are valid, When I press Send, Then the mail app opens with the recipient, subject and my text filled in",high,2
+AC-07,AC,US-07,"Given RU is selected and the message field is empty, When I press the submit button, Then a Russian error message is shown and no GitHub tab opens",high,2
+AC-08,AC,US-07,"Given all fields are valid, When I press the submit button, Then a new tab opens a new issue in the site repository with the translated title, my name and my text filled in",high,2
 US-08,US,FR-10,"As a privacy-conscious visitor I want to know what happens with my data so that I can decide whether to write",medium,2
-AC-09,AC,US-08,"Given the Contact page, When I read the privacy block, Then it says the site stores only the language choice and that messages go through my own mail app",medium,2
+AC-09,AC,US-08,"Given the Contact page, When I read the form intro and the privacy block, Then they say that messages become public GitHub issues and that the site stores only the language choice",medium,2

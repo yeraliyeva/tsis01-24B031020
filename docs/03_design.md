@@ -35,7 +35,7 @@ src/
   i18n/strings.js           window.STRINGS = { kk: {...}, ru: {...}, en: {...} }
   js/i18n.js                picks and applies the language
   js/site.js                mobile menu, skip link, reveal animation
-  js/contact.js             form validation and mailto: (contact page only)
+  js/contact.js             form validation and the GitHub issue link (contact page only)
 ```
 
 Every page has the same skeleton: skip link, `<header>` with site name, `<nav>` and language buttons, one `<main>` with `<section data-section="...">` blocks, and a `<footer>`. The HTML contains the English text as a fallback, so the page is readable even if JavaScript fails. Each translatable element carries `data-i18n="key"`; attributes such as `placeholder` or `aria-label` use `data-i18n-attr="attribute:key"`.
@@ -62,7 +62,7 @@ The contact form asks the same dictionary for its validation messages, so errors
 
 ## Storage
 
-There is no server-side storage and no database. The browser keeps exactly one value, `localStorage["lang"]`, and only after the visitor presses a language button. Messages from the contact form are never stored by the site; the visitor's own mail app sends them. The source of truth is this Git repository, with the release tagged `v1.0`.
+There is no server-side storage and no database. The browser keeps exactly one value, `localStorage["lang"]`, and only after the visitor presses a language button. Messages from the contact form are never stored by the site; they become public GitHub issues only if the visitor submits them on GitHub. The source of truth is this Git repository, with the release tagged `v1.0`.
 
 ## Design decisions and trade-offs
 
@@ -75,8 +75,8 @@ Each topic gets its own URL and `<title>`, links work without JavaScript, and th
 **D3. Plain CSS with custom properties instead of Bootstrap or Pico.**
 The design needs only a header, cards, a form and one breakpoint. A framework would bring 20 to 200 KB of CSS I mostly do not use and a look many student sites share. Plain CSS keeps every page under the 200 KB budget (NFR-06) and lets the warm editorial style be my own. The cost is writing the responsive grid and form styles myself and testing them in more browsers. I still reuse `modern-normalize` (MIT) so browser defaults are consistent.
 
-**D4. `mailto:` form instead of a form service.**
-InfinityFree's free plan has no PHP mail, and services like Formspree need an account, an API key and send the visitor's message through a third party. A validated form that opens the visitor's mail app stores nothing and needs no secrets. The trade-off is that people without a configured mail app cannot send from the form, so the address is also shown as text and the privacy block explains it.
+**D4. A pre-filled public GitHub issue instead of email or a form service.**
+InfinityFree's free plan has no PHP mail, and services like Formspree need an account and an API key and send the visitor's message through a third party. My first version opened the visitor's mail app (`mailto:`), but that needed a published email address, which I decided not to have. Now the validated form builds a link to `https://github.com/yeraliyeva/tsis01-24B031020/issues/new` with the title and text filled in (`encodeURIComponent`) and opens it in a new tab with `noopener`. The site stores nothing and needs no secrets. The trade-offs: the visitor needs a GitHub account, and the message is public, so the form says so in all three languages before the visitor writes anything, and I can close or delete issues.
 
 ## Reused components
 

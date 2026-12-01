@@ -2,6 +2,6 @@ URL: https://
 Commit: v1.0
 Test credentials: not required (no login)
 Known limitations:
-- Contact form opens the visitor's mail app (mailto:); the email address is also shown as text.
+- Contact form opens a pre-filled public GitHub issue in a new tab: a GitHub account is needed and the message is public (the form says so in kk/ru/en).
 - InfinityFree free plan: anti-bot browser check on first visit, hit limits, no server-side mail.
 - Kazakh and Russian are applied by JavaScript; without JavaScript the site is English only.

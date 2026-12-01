@@ -8,6 +8,6 @@ title Sitemap (every page has the same header: nav + KK / RU / EN)
 *** extracurricular
 ** Projects\nprojects.html\n[projects] [plans]
 ** Contact\ncontact.html\n[contact] [privacy]
-*** mailto: form
+*** form -> public GitHub issue
 ** 404.html\n(any unknown URL)
 @endmindmap

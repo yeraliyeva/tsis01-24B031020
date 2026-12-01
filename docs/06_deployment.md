@@ -54,7 +54,7 @@ See "Tests on the deployed site" in [04_testing.md](04_testing.md): every langua
 
 Known before deployment, from the InfinityFree free plan:
 
-- No PHP `mail()`, which is why the contact form uses `mailto:` (design decision D4).
+- No PHP `mail()`, which is one reason the contact form opens a public GitHub issue instead (design decision D4).
 - InfinityFree adds a browser check (a small JavaScript/cookie test) on the first visit. Some automated tools and very old browsers cannot pass it; the privacy statement mentions the hosting cookie.
 - Daily hit limits and occasional slow first responses on the free plan.
 - Whether `mod_headers` rules in `.htaccess` (CSP and other headers) are honoured has to be checked on the live site with the browser's network panel; if not, the site still works, only without those headers.

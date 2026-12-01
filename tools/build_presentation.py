@@ -110,7 +110,7 @@ s = slide("Development history", "From first prompt to today")
 steps = [("T1–T3", "Requirements, privacy, design"), ("Exchange 02", "First site from my docs"),
          ("Exchange 03", "Static + browser tests"), ("Exchange 04", "Fixed a crashing test tool"),
          ("Exchange 05", "Refactor, pixel-identical"), ("Exchange 06", "Review: 16 findings"),
-         ("Next", "Facts, deploy, checkpoints")]
+         ("Next", "Deploy, test, checkpoints")]
 for i, (head, body) in enumerate(steps):
     x = 1.5 + i * 4.3
     box(s, Emu(int((x + 0.2) * CM)), Emu(int(5.2 * CM)), Emu(int(0.5 * CM)), Emu(int(0.5 * CM)), fill=ACCENT if i < 6 else "D9C9B6")
@@ -127,7 +127,7 @@ bullets(s, [
     "KK / RU / EN on every page; choice kept across pages (?lang= + localStorage)",
     "<html lang>, titles and descriptions change with the language",
     "Mobile menu at 375 px, no sideways scrolling",
-    "Contact form: localized validation, opens the visitor's mail app",
+    "Contact form: localized validation, opens a public GitHub issue (with a clear warning)",
     "No external requests, no trackers, strict CSP",
 ], w=14.5, size=16)
 picture(s, "local-home-kk-desktop.png", 16.8, 4.4, w=15.4)
@@ -140,8 +140,8 @@ text(s, Emu(int(19.5 * CM)), Emu(int(4.6 * CM)), Emu(int(12.5 * CM)), Emu(int(12
     "Real URLs and titles, works without JS. Cost: the header is repeated in six files, guarded by the checker.",
     "D2 · One dictionary for three languages",
     "One key per sentence, easy to test for gaps. Cost: search engines mostly see English.",
-    "D4 · mailto: instead of a form service",
-    "No secrets, nothing stored. Cost: needs a mail app, so the address is shown too.",
+    "D4 · Public GitHub issue instead of email",
+    "No secrets, no published email, nothing stored. Cost: needs a GitHub account and the message is public.",
 ], 14)
 
 # 6 Mobile
@@ -156,9 +156,9 @@ text(s, Emu(int(23.6 * CM)), Emu(int(4.6 * CM)), Emu(int(8.5 * CM)), Emu(int(12 
 
 # 7 Testing
 s = slide("Testing and quality", "Evidence")
-card(s, 1.5, 4.6, 9.5, 5.5, "22", "tests in tests.csv; every AC-01…AC-09 traced to at least one test")
-card(s, 11.8, 4.6, 9.5, 5.5, "172", "automated browser checks passing in headless Chromium (0 failed)")
-card(s, 22.1, 4.6, 9.5, 5.5, "2 FAIL", "on purpose: About and Activities still show placeholders for my facts")
+card(s, 1.5, 4.6, 9.5, 5.5, "28", "tests in tests.csv; every AC-01…AC-09 traced to at least one test")
+card(s, 11.8, 4.6, 9.5, 5.5, "174", "automated browser checks passing in headless Chromium (0 failed)")
+card(s, 22.1, 4.6, 9.5, 5.5, "2 → PASS", "About and Activities failed while my facts were placeholders; re-run after typing them passes")
 text(s, Emu(int(1.5 * CM)), Emu(int(11.2 * CM)), Emu(int(30 * CM)), Emu(int(5 * CM)), [
     "Static checker: markers, links, http://, alt text, identical translation keys, English fallback = dictionary",
     "Real defect found by my own test: the browser check read an HTML comment instead of the results",
@@ -179,9 +179,9 @@ text(s, Emu(int(1.5 * CM)), Emu(int(11.2 * CM)), Emu(int(30 * CM)), Emu(int(5 * 
 s = slide("Challenges and limitations", "Honest status")
 bullets(s, [
     "Keeping three languages in sync: solved with one dictionary and a checker that fails on gaps",
-    "Testing a mailto: form without opening a mail app: Chrome's Navigation API catches it",
+    "Testing the contact form without opening tabs: window.open is replaced inside the test frame",
     "Headless screenshots lied about the mobile layout; measuring inside an iframe did not",
-    "Not done yet: my personal facts, deployment, hosted checks, manual test, teacher checkpoints",
+    "Not done yet: deployment, hosted checks, manual test with a classmate, teacher checkpoints",
     "Without JavaScript the site is English only; Firefox and Safari not tested yet",
 ], w=29)
 
@@ -189,7 +189,7 @@ bullets(s, [
 s = slide("Summary and next steps", "Report in one slide")
 bullets(s, [
     "Requirements → design → AI-generated code → tests → review → fixes, all traceable by ID and commit",
-    "Next: type my facts, deploy to InfinityFree, run D-T1…D-T9 on the HTTPS site, test with a classmate",
+    "Next: deploy to InfinityFree, run D-T1…D-T9 on the HTTPS site, test with a classmate",
     "Later: generate /kk/, /ru/, /en/ pages from the dictionary, so every language has its own URL",
     "Repository: github.com/yeraliyeva/tsis01-24B031020 · release tag v1.0",
 ], w=29)

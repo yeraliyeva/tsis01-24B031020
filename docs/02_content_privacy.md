@@ -14,7 +14,7 @@ Every visible sentence lives once in `src/i18n/strings.js`, under the same key f
 | Activities `activities` | Hobbies, achievements, extracurricular activities | yes | yes | yes | My own facts |
 | Projects `projects` | Course projects: event registration (Assignment 06), TripSplit (Assignment 05), this website | yes | yes | yes | My own code; links only to my public repositories |
 | Projects `plans` | Next year and longer-term plans | yes | yes | yes | Written by me |
-| Contact `contact` | Public email, GitHub link, contact form labels, placeholders, validation messages | yes | yes | yes | Written by me |
+| Contact `contact` | GitHub profile link, form labels, placeholders, validation messages, warning that messages become public GitHub issues | yes | yes | yes | Written by me |
 | Contact `privacy` | Short privacy statement | yes | yes | yes | Written by me |
 | 404 page | Error title, explanation, link home | yes | yes | yes | Written by me |
 | Decorative illustrations | Inline SVG shapes (paper, leaf, dots) | n/a | n/a | n/a | Drawn by me in SVG, no external source |
@@ -34,9 +34,9 @@ There are no photographs, certificates, logos of other organisations or third-pa
 | Grades, GPA, transcripts, diplomas | omitted | Forbidden by the brief and not needed |
 | Student ID number | public (repository name only) | The course requires the repository name `tsis01-24B031020`, and the Projects page links to it. The ID is not written in any page text. I accept this; the ID alone gives no access to anything |
 | Hobbies, achievements, activities | public | Only things I am happy to talk about in an interview |
-| Public email address | public | A separate address used only for this site |
+| Email address and LinkedIn | omitted | Not needed: contact goes through GitHub, which I already use publicly |
 | GitHub profile | public | Already public |
-| Personal email, phone number, home address, date of birth | omitted | Not needed for contact; easy to misuse |
+| Phone number, home address, date of birth | omitted | Not needed for contact; easy to misuse |
 | Photos of me | omitted | I prefer not to publish my face; no authenticated area exists to protect them |
 | Photos or names of friends, teammates, teachers | omitted | I did not ask for permission, so none are published |
 | Course group name | public in `submission.json` only | The course requires it in `submission.json`, which is in the public repository. It is not shown on the site and is not sensitive |
@@ -55,8 +55,8 @@ The site does not mention or show any other person by name or photo, so no permi
 | Bias in generated text | Generated descriptions sounding generic, boastful, or gendered ("passionate young woman...") | I rewrote the intro and descriptions in a neutral voice and removed adjectives I would not use myself |
 | Translation errors | Machine translation changing the meaning in Kazakh or Russian | I reviewed all three languages myself and kept the same terms for the same things (glossary in `AGENTS.md`) |
 | Account security | Someone takes over GitHub or InfinityFree and replaces the site | Launch checklist: two-factor authentication on GitHub, a unique InfinityFree password kept outside the repository, no credentials in the repository or its history (checked with `git log -p` search) |
-| Spam and phishing | A public email address gets scraped | Separate address for the site; the form opens the visitor's own mail app, so nothing is stored on my server |
+| Spam and public messages | Visitors post private data or spam in a public GitHub issue | The form warns in three languages that the message is public; I can close or delete issues in my repository; no email address is published |
 
 ## Contact method
 
-The Contact page shows a public email address and my GitHub profile. The contact form does not send anything by itself: after validation it opens the visitor's mail app with a prepared message, and the visitor decides whether to send it. That means the site stores no messages, needs no database and has no server code that could leak data. The only thing kept in the browser is the language the visitor chose with a button (`localStorage`), and the privacy statement says so.
+The Contact page shows only my GitHub profile and a short form. The form does not send anything by itself: after validation it opens a new tab with a pre-filled issue in this site's public GitHub repository, and the visitor decides there whether to post it. The form intro and the privacy block say clearly, in all three languages, that the message becomes public, so nobody should write private data. The site stores no messages, needs no database and has no server code that could leak data. The only thing kept in the browser is the language the visitor chose with a button (`localStorage`), and the privacy statement says so.
