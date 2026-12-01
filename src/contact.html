@@ -50,19 +50,14 @@
         <article class="card">
           <h2 data-i18n="contact.links">Where to find me</h2>
           <dl>
-            <dt data-i18n="contact.emailLabel">Email</dt>
-            <dd data-i18n="contact.email">[[FACT:EMAIL]]</dd>
             <dt data-i18n="contact.githubLabel">GitHub</dt>
             <dd><a href="https://github.com/yeraliyeva" rel="noopener noreferrer">github.com/yeraliyeva</a></dd>
-            <dt data-i18n="contact.linkedinLabel">LinkedIn</dt>
-            <!-- When you fill in LinkedIn, use the full https:// address and also add it here as href. -->
-            <dd><a rel="noopener noreferrer" data-i18n="contact.linkedin" data-i18n-attr="href:contact.linkedin">[[FACT:LINKEDIN]]</a></dd>
           </dl>
         </article>
 
         <article class="card">
-          <h2 data-i18n="form.heading">Write a message</h2>
-          <p data-i18n="form.intro">The button opens your mail app with the message filled in. All fields are required.</p>
+          <h2 data-i18n="form.heading">Leave a public message</h2>
+          <p data-i18n="form.intro">Important: this form opens a pre-filled issue in the public GitHub repository of this site. Anyone can read it, so do not write private data such as a phone number or an address. You need a GitHub account to post it. Both fields are required.</p>
           <form id="contact-form">
             <div class="field">
               <label for="name" data-i18n="form.name">Name</label>
@@ -70,23 +65,19 @@
               <p class="error" id="name-error" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="email" data-i18n="form.email">Your email</label>
-              <input type="email" id="email" name="email" required maxlength="200" autocomplete="email" aria-describedby="email-error" placeholder="name@example.com" data-i18n-attr="placeholder:form.emailPlaceholder">
-              <p class="error" id="email-error" aria-live="polite"></p>
-            </div>
-            <div class="field">
               <label for="message" data-i18n="form.message">Message</label>
               <textarea id="message" name="message" required rows="6" maxlength="1000" aria-describedby="message-error" placeholder="What would you like to say?" data-i18n-attr="placeholder:form.messagePlaceholder"></textarea>
               <p class="error" id="message-error" aria-live="polite"></p>
             </div>
             <!-- Enabled by contact.js, so the form is never submitted without validation. -->
-            <button class="button" type="submit" data-i18n="form.send" disabled>Send</button>
+            <button class="button" type="submit" data-i18n="form.send" disabled>Continue on GitHub</button>
             <p id="form-status" role="status"></p>
           </form>
           <noscript>
-            <p lang="kk">Форма үшін JavaScript қажет. Осы бетте көрсетілген мекенжайға хат жаза аласыз.</p>
-            <p lang="ru">Для формы нужен JavaScript. Вы можете написать на адрес, указанный на этой странице.</p>
-            <p lang="en">The form needs JavaScript. You can write to the email address shown on this page.</p>
+            <p lang="kk">Форма үшін JavaScript қажет. Хабарламаны сайттың GitHub репозиторийінде тікелей қалдыра аласыз (ол жария болады).</p>
+            <p lang="ru">Для формы нужен JavaScript. Вы можете оставить сообщение прямо в GitHub-репозитории сайта (оно будет публичным).</p>
+            <p lang="en">The form needs JavaScript. You can leave a message directly in the site's GitHub repository (it will be public).</p>
+            <p><a href="https://github.com/yeraliyeva/tsis01-24B031020/issues" rel="noopener noreferrer">github.com/yeraliyeva/tsis01-24B031020/issues</a></p>
           </noscript>
         </article>
       </div>
@@ -96,7 +87,7 @@
       <div class="card">
         <h2 data-i18n="privacy.heading">Privacy</h2>
         <p data-i18n="privacy.storage">This site stores only one thing in your browser: your language choice. Its code sets no cookies and uses no analytics or trackers.</p>
-        <p data-i18n="privacy.mail">The contact form sends nothing to this site. Your message goes through your own mail app, and you decide whether to send it.</p>
+        <p data-i18n="privacy.form">The contact form sends nothing to this site. It only prepares a public GitHub issue, which you can still edit or not send at all. Once you submit it, it is public and GitHub's own privacy terms apply.</p>
         <p data-i18n="privacy.host">The site is hosted on InfinityFree, which may keep ordinary server logs and set its own technical cookies.</p>
       </div>
     </section>

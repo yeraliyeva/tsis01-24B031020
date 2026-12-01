@@ -247,9 +247,9 @@ def check_translations(pages, sources):
         for lang in LANGS if key not in tables[lang]])
 
 
-def check_fallback_and_contacts(pages, sources):
-    """Review F-15 and F-14: the English text in the HTML equals STRINGS.en, and contact
-    details are the same in every language (a typo in one language would change the recipient)."""
+def check_fallback(pages, sources):
+    """Review F-15: the English text in the HTML equals STRINGS.en.
+    (The F-14 contact-address check was removed on 2026-12-01: the site no longer shows an email.)"""
     try:
         strings, _ = parse_strings(sources["i18n/strings.js"])
     except (KeyError, ValueError):
@@ -269,9 +269,6 @@ def check_fallback_and_contacts(pages, sources):
         if description and clean(description[0]) != clean(english.get("page.%s.description" % name)):
             stale.append("%s meta description differs from page.%s.description" % (page.name, name))
     report("English text in the HTML matches STRINGS.en", stale)
-    report("contact details are identical in kk, ru and en", [
-        key for key in ("contact.email", "contact.linkedin")
-        if len({strings.get(lang, {}).get(key) for lang in LANGS}) != 1])
 
 
 def warn_about_facts(sources):
@@ -301,7 +298,7 @@ def main():
     check_links(pages)
     check_no_http(sources)
     check_translations(pages, sources)
-    check_fallback_and_contacts(pages, sources)
+    check_fallback(pages, sources)
     warn_about_facts(sources)
 
     print("\n%d pages checked, %d failed check(s)" % (len(pages), failures))

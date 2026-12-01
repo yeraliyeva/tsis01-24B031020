@@ -1,21 +1,21 @@
-// Validates the contact form and opens the visitor's mail app. The site itself sends nothing.
+// Validates the contact form and opens a pre-filled public GitHub issue in a new tab.
+// The site itself sends and stores nothing; the visitor decides on GitHub whether to post it.
 (function () {
   'use strict';
 
   // If strings.js failed to load, i18n.js did not run either: keep Send disabled (review F-13).
   if (!window.I18N) return;
 
-  // Some mail apps (notably on Windows) ignore longer mailto: links; Cyrillic text grows 6x when encoded.
-  const MAX_MAILTO = 1800;
+  const ISSUES = 'https://github.com/yeraliyeva/tsis01-24B031020/issues/new';
+  // Very long URLs can be refused by browsers or GitHub; Cyrillic text grows 6x when encoded.
+  const MAX_URL = 4000;
 
   const form = document.getElementById('contact-form');
   const status = document.getElementById('form-status');
-  const fields = ['name', 'email', 'message'].map((id) => document.getElementById(id));
+  const fields = ['name', 'message'].map((id) => document.getElementById(id));
 
   function errorKey(field) {
-    if (!field.value.trim()) return 'error.' + field.name + '.required';
-    if (field.validity.typeMismatch) return 'error.email.invalid';
-    return '';
+    return field.value.trim() ? '' : 'error.' + field.name + '.required';
   }
 
   function isMarkedInvalid(field) {
@@ -33,14 +33,11 @@
     return field.validity.valid;
   }
 
-  function mailtoLink() {
-    const [name, email, message] = fields.map((field) => field.value.trim());
-    const to = encodeURIComponent(window.I18N.t('contact.email')).replace('%40', '@');
-    const subject = window.I18N.t('mail.subject') + ': ' + name;
-    const body = message + '\n\n' + name + ' <' + email + '>';
-    return 'mailto:' + to +
-      '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body.replace(/\r?\n/g, '\r\n'));
+  function issueLink() {
+    const [name, message] = fields.map((field) => field.value.trim());
+    const title = window.I18N.t('issue.title') + ': ' + name;
+    return ISSUES + '?title=' + encodeURIComponent(title) +
+      '&body=' + encodeURIComponent(message + '\n\n— ' + name);
   }
 
   form.addEventListener('submit', (event) => {
@@ -51,9 +48,9 @@
       invalid[0].focus();
       return;
     }
-    const link = mailtoLink();
-    if (link.length > MAX_MAILTO) {
-      const message = fields[2];
+    const link = issueLink();
+    if (link.length > MAX_URL) {
+      const message = fields[1];
       message.setCustomValidity(window.I18N.t('error.message.tooLong'));
       message.setAttribute('aria-invalid', 'true');
       document.getElementById('message-error').textContent = message.validationMessage;
@@ -61,7 +58,7 @@
       return;
     }
     status.textContent = window.I18N.t('form.opened');
-    window.location.href = link;
+    window.open(link, '_blank', 'noopener');
   });
 
   fields.forEach((field) => {

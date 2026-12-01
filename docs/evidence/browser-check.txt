@@ -1,4 +1,4 @@
-Browser check, 2026-11-30 17:28
+Browser check, 2026-12-01 17:17
 
 PASS  AC-01  <html lang> is kk
 PASS  AC-01  page title changes to Kazakh
@@ -160,19 +160,20 @@ PASS  I18N   projects.html en 1280px: language applied
 PASS  I18N   projects.html en 1280px: no empty translated text
 PASS  AC-03  projects.html en 1280px: no horizontal scrolling
 PASS  F-03   long message: Kazakh "too long" error is shown
-PASS  F-03   long message: no mail draft is opened
+PASS  F-03   long message: no GitHub tab is opened
 PASS  AC-07  empty form: Russian "message required" error is shown
-PASS  AC-07  empty form: no mail draft is opened
+PASS  AC-07  empty form: no GitHub tab is opened
 PASS  AC-07  empty form: status text stays empty
 PASS  AC-07  only the message empty: Russian "message required" error is shown
-PASS  AC-07  only the message empty: no mail draft is opened
+PASS  AC-07  only the message empty: no GitHub tab is opened
 PASS  AC-07  only the message empty: status text stays empty
-PASS  AC-08  exactly one mail draft is opened
-PASS  AC-08  recipient is the contact address
-PASS  AC-08  subject is the translated subject and the name
-PASS  AC-08  body has the message, name and email
-INFO  AC-08  mailto link -- mailto:owner@example.com?subject=%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B3%D0%BE%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20Test%20Visitor&body=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20A%20%26%20B%20%3D%20100%25%3F%20%231%0D%0ASecond%20line%3A%20%D3%99%20%D2%93%20%D2%9B%20%D2%A3%20%D3%A9%20%D2%B1%20%D2%AF%20%D2%BB%20%D1%96%0D%0A%0D%0ATest%20Visitor%20%3Cvisitor%40example.com%3E
-PASS  AC-08  status text says the mail app should open
-WARN  AC-08  contact.email is not a real address yet -- [[FACT:EMAIL]]
+PASS  AC-08  exactly one new tab is opened
+PASS  AC-08  it is a new issue in the public site repository
+PASS  AC-08  title is the translated title and the name
+PASS  AC-08  body has the message and the name
+PASS  AC-08  opened in a new tab without opener access
+INFO  AC-08  issue link -- https://github.com/yeraliyeva/tsis01-24B031020/issues/new?title=%D0%A1%D0%BE%D0%BE%D0%B1%D1%89%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%81%20%D1%81%D0%B0%D0%B9%D1%82%D0%B0%3A%20Test%20Visitor&body=%D0%A1%D3%99%D0%BB%D0%B5%D0%BC!%20A%20%26%20B%20%3D%20100%25%3F%20%231%0ASecond%20line%3A%20%D3%99%20%D2%93%20%D2%9B%20%D2%A3%20%D3%A9%20%D2%B1%20%D2%AF%20%D2%BB%20%D1%96%0A%0A%E2%80%94%20Test%20Visitor
+PASS  AC-08  status text explains the GitHub tab
+PASS  AC-08  the form warns that the message is public
 
-172 passed, 0 failed, 1 warning(s)
+174 passed, 0 failed, 0 warning(s)

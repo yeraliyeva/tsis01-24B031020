@@ -22,37 +22,6 @@ PASS  no empty translation
 PASS  data-i18n-attr is written as attr:key
 PASS  every key used in the HTML exists in kk, ru and en
 PASS  English text in the HTML matches STRINGS.en
-PASS  contact details are identical in kk, ru and en
-WARN  [[FACT:...]] still in i18n/strings.js
-WARN  [[FACT:ACHIEVEMENT_1]] still in activities.html, i18n/strings.js
-WARN  [[FACT:ACHIEVEMENT_2]] still in activities.html, i18n/strings.js
-WARN  [[FACT:EMAIL]] still in contact.html, i18n/strings.js
-WARN  [[FACT:EXTRA_1]] still in activities.html, i18n/strings.js
-WARN  [[FACT:EXTRA_2]] still in activities.html, i18n/strings.js
-WARN  [[FACT:FACULTY]] still in about.html, i18n/strings.js
-WARN  [[FACT:HIGH_SCHOOL]] still in about.html, i18n/strings.js
-WARN  [[FACT:HIGH_SCHOOL_YEARS]] still in about.html, i18n/strings.js
-WARN  [[FACT:HOBBY_1]] still in activities.html, i18n/strings.js
-WARN  [[FACT:HOBBY_2]] still in activities.html, i18n/strings.js
-WARN  [[FACT:HOBBY_3]] still in activities.html, i18n/strings.js
-WARN  [[FACT:INTRO_INTERESTS]] still in i18n/strings.js, index.html
-WARN  [[FACT:LINKEDIN]] still in contact.html, i18n/strings.js
-WARN  [[FACT:MAJOR]] still in about.html, i18n/strings.js, index.html
-WARN  [[FACT:PLAN_LONG]] still in i18n/strings.js, projects.html
-WARN  [[FACT:PLAN_NEXT]] still in i18n/strings.js, projects.html
-WARN  [[FACT:STUDY_YEARS]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_1_DESC]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_1_NAME]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_2_DESC]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_2_NAME]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_3_DESC]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_3_NAME]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_4_DESC]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_4_NAME]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_5_DESC]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_5_NAME]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_6_DESC]] still in about.html, i18n/strings.js
-WARN  [[FACT:SUBJECT_6_NAME]] still in about.html, i18n/strings.js
-WARN  30 different FACT tokens to fill in before release
+PASS  no [[FACT:...]] tokens left
 
 6 pages checked, 0 failed check(s)

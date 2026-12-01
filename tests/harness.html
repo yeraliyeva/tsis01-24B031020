@@ -190,17 +190,11 @@ async function testAllPages() {
   }
 }
 
-// Records every mailto: navigation the page starts and cancels it, so no mail app opens.
-// location.href cannot be replaced by a test, but the browser's Navigation API reports
-// each navigation before it happens. This is why contact.js needs no test hook.
-function watchMailto(frame) {
+// Replaces window.open in the frame and records every URL the page tries to open, so no tab opens.
+// (Earlier the form used mailto: links; since 2026-12-01 it opens a public GitHub issue instead.)
+function watchOpen(frame) {
   const opened = [];
-  frame.contentWindow.navigation.addEventListener('navigate', (event) => {
-    if (event.destination.url.startsWith('mailto:')) {
-      opened.push(event.destination.url);
-      event.preventDefault();
-    }
-  });
+  frame.contentWindow.open = (url, target, features) => { opened.push({ url, target, features }); return null; };
   return opened;
 }
 
@@ -217,81 +211,64 @@ async function submitForm(frame, values) {
 // AC-07: invalid input shows Russian messages and opens no mail draft.
 async function testFormErrors() {
   const cases = [
-    ['empty form', { name: '', email: '', message: '' }],
-    ['only the message empty', { name: 'Test Visitor', email: 'visitor@example.com', message: '' }],
+    ['empty form', { name: '', message: '' }],
+    ['only the message empty', { name: 'Test Visitor', message: '' }],
   ];
   for (const [label, values] of cases) {
     const frame = await openPage('contact.html?lang=en', DESKTOP);
     await chooseLanguage(frame, 'ru');
-    const opened = watchMailto(frame);
+    const opened = watchOpen(frame);
     await submitForm(frame, values);
 
     const shown = doc(frame).getElementById('message-error');
     const expected = strings(frame).ru['error.message.required'];
     check('AC-07', label + ': Russian "message required" error is shown',
       isVisible(shown) && shown.textContent === expected, 'shown: "' + shown.textContent + '"');
-    check('AC-07', label + ': no mail draft is opened', opened.length === 0, opened.join(', '));
+    check('AC-07', label + ': no GitHub tab is opened', opened.length === 0, JSON.stringify(opened));
     const status = doc(frame).getElementById('form-status').textContent;
     check('AC-07', label + ': status text stays empty', status === '', 'status: ' + status);
     frame.remove();
   }
 }
 
-// AC-08: valid input opens a mailto: link with recipient, subject and body.
-async function testMailDraft() {
+// AC-08: valid input opens a pre-filled public GitHub issue in a new tab.
+async function testIssueDraft() {
   const frame = await openPage('contact.html?lang=ru', DESKTOP);
   const ru = strings(frame).ru;
-  const realAddress = ru['contact.email'];
-  // A sample address, set only in this test frame, so the check works before the real one is typed.
-  const address = 'owner@example.com';
-  ru['contact.email'] = address;
-
-  // Characters that break a mailto: link if they are not encoded.
-  const values = {
-    name: 'Test Visitor',
-    email: 'visitor@example.com',
-    message: 'Сәлем! A & B = 100%? #1\nSecond line: ә ғ қ ң ө ұ ү һ і',
-  };
-  const opened = watchMailto(frame);
+  // Characters that break a URL if they are not encoded.
+  const values = { name: 'Test Visitor', message: 'Сәлем! A & B = 100%? #1\nSecond line: ә ғ қ ң ө ұ ү һ і' };
+  const opened = watchOpen(frame);
   await submitForm(frame, values);
 
-  check('AC-08', 'exactly one mail draft is opened', opened.length === 1,
-    opened.length + ' mailto: navigations');
+  check('AC-08', 'exactly one new tab is opened', opened.length === 1, opened.length + ' window.open calls');
   if (opened.length === 1) {
-    const url = new URL(opened[0]);
-    const recipient = url.pathname;
-    const subject = url.searchParams.get('subject');
-    const body = url.searchParams.get('body');
-    const wantedSubject = ru['mail.subject'] + ': ' + values.name;
-    const wantedBody = (values.message + '\n\n' + values.name + ' <' + values.email + '>')
-      .replace(/\n/g, '\r\n');
-    check('AC-08', 'recipient is the contact address', recipient === address,
-      'recipient = ' + recipient);
-    check('AC-08', 'subject is the translated subject and the name', subject === wantedSubject,
-      'subject = ' + subject);
-    check('AC-08', 'body has the message, name and email', body === wantedBody,
-      'body = ' + JSON.stringify(body));
-    add('INFO', 'AC-08', 'mailto link', opened[0]);
+    const url = new URL(opened[0].url);
+    check('AC-08', 'it is a new issue in the public site repository',
+      url.origin + url.pathname === 'https://github.com/yeraliyeva/tsis01-24B031020/issues/new', url.origin + url.pathname);
+    check('AC-08', 'title is the translated title and the name',
+      url.searchParams.get('title') === ru['issue.title'] + ': ' + values.name, 'title = ' + url.searchParams.get('title'));
+    check('AC-08', 'body has the message and the name',
+      url.searchParams.get('body') === values.message + '\n\n— ' + values.name, 'body = ' + JSON.stringify(url.searchParams.get('body')));
+    check('AC-08', 'opened in a new tab without opener access',
+      opened[0].target === '_blank' && /noopener/.test(opened[0].features || ''), JSON.stringify(opened[0]));
+    add('INFO', 'AC-08', 'issue link', opened[0].url);
   }
   const status = doc(frame).getElementById('form-status').textContent;
-  check('AC-08', 'status text says the mail app should open', status === ru['form.opened'],
-    'status: ' + status);
-
-  if (!/^[^\s@\[\]]+@[^\s@\[\]]+\.[^\s@\[\]]+$/.test(realAddress)) {
-    add('WARN', 'AC-08', 'contact.email is not a real address yet', realAddress);
-  }
+  check('AC-08', 'status text explains the GitHub tab', status === ru['form.opened'], 'status: ' + status);
+  const intro = doc(frame).querySelector('[data-i18n="form.intro"]').textContent;
+  check('AC-08', 'the form warns that the message is public', intro === ru['form.intro'] && /публичн/.test(intro), intro);
   frame.remove();
 }
 
-// Review F-03: a long Kazakh message would make a mailto: link some mail apps ignore.
+// Review F-03: a very long Kazakh message would make a URL that browsers or GitHub may refuse.
 async function testLongMessage() {
   const frame = await openPage('contact.html?lang=kk', DESKTOP);
-  const opened = watchMailto(frame);
-  await submitForm(frame, { name: 'Test Visitor', email: 'visitor@example.com', message: 'ә'.repeat(400) });
+  const opened = watchOpen(frame);
+  await submitForm(frame, { name: 'Test Visitor', message: 'ә'.repeat(800) });
   const shown = doc(frame).getElementById('message-error').textContent;
   check('F-03', 'long message: Kazakh "too long" error is shown',
     shown === strings(frame).kk['error.message.tooLong'], 'shown: "' + shown + '"');
-  check('F-03', 'long message: no mail draft is opened', opened.length === 0, opened.join(', '));
+  check('F-03', 'long message: no GitHub tab is opened', opened.length === 0, JSON.stringify(opened));
   frame.remove();
 }
 
@@ -312,7 +289,7 @@ async function main() {
   await run('I18N', testAllPages);
   await run('F-03', testLongMessage);
   await run('AC-07', testFormErrors);
-  await run('AC-08', testMailDraft);
+  await run('AC-08', testIssueDraft);
   document.getElementById('results').textContent = JSON.stringify(results);
 }
 
