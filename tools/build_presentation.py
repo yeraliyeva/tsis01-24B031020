@@ -110,10 +110,10 @@ s = slide("Development history", "From first prompt to today")
 steps = [("T1–T3", "Requirements, privacy, design"), ("Exchange 02", "First site from my docs"),
          ("Exchange 03", "Static + browser tests"), ("Exchange 04", "Fixed a crashing test tool"),
          ("Exchange 05", "Refactor, pixel-identical"), ("Exchange 06", "Review: 16 findings"),
-         ("Next", "Deploy, test, checkpoints")]
+         ("Live", "Deployed on InfinityFree, 2026-12-01")]
 for i, (head, body) in enumerate(steps):
     x = 1.5 + i * 4.3
-    box(s, Emu(int((x + 0.2) * CM)), Emu(int(5.2 * CM)), Emu(int(0.5 * CM)), Emu(int(0.5 * CM)), fill=ACCENT if i < 6 else "D9C9B6")
+    box(s, Emu(int((x + 0.2) * CM)), Emu(int(5.2 * CM)), Emu(int(0.5 * CM)), Emu(int(0.5 * CM)), fill=ACCENT)
     text(s, Emu(int(x * CM)), Emu(int(6.2 * CM)), Emu(int(4.1 * CM)), Emu(int(1 * CM)), head, 15, SERIF, INK, True)
     text(s, Emu(int(x * CM)), Emu(int(7.3 * CM)), Emu(int(4.0 * CM)), Emu(int(3 * CM)), body, 13, SANS, MUTED)
 box(s, Emu(int(1.7 * CM)), Emu(int(5.42 * CM)), Emu(int(26 * CM)), Emu(int(0.06 * CM)), fill="D9C9B6")
@@ -162,7 +162,7 @@ card(s, 22.1, 4.6, 9.5, 5.5, "2 → PASS", "About and Activities failed while my
 text(s, Emu(int(1.5 * CM)), Emu(int(11.2 * CM)), Emu(int(30 * CM)), Emu(int(5 * CM)), [
     "Static checker: markers, links, http://, alt text, identical translation keys, English fallback = dictionary",
     "Real defect found by my own test: the browser check read an HTML comment instead of the results",
-    "Still planned: tests on the deployed HTTPS site and a session with a classmate",
+    "Deployed site (tests/live_check.mjs): 94 passed, 1 failed: the GitHub repo for the form does not exist yet",
 ], 15)
 
 # 8 AI workflow
@@ -181,7 +181,7 @@ bullets(s, [
     "Keeping three languages in sync: solved with one dictionary and a checker that fails on gaps",
     "Testing the contact form without opening tabs: window.open is replaced inside the test frame",
     "Headless screenshots lied about the mobile layout; measuring inside an iframe did not",
-    "Not done yet: deployment, hosted checks, manual test with a classmate, teacher checkpoints",
+    "Not done yet: GitHub repository (form link 404s), manual test with a classmate, Firefox/Safari, teacher checkpoints",
     "Without JavaScript the site is English only; Firefox and Safari not tested yet",
 ], w=29)
 
@@ -189,9 +189,10 @@ bullets(s, [
 s = slide("Summary and next steps", "Report in one slide")
 bullets(s, [
     "Requirements → design → AI-generated code → tests → review → fixes, all traceable by ID and commit",
-    "Next: deploy to InfinityFree, run D-T1…D-T9 on the HTTPS site, test with a classmate",
+    "Next: create the repo, re-run the live check, test with a classmate in Firefox and Safari",
     "Later: generate /kk/, /ru/, /en/ pages from the dictionary, so every language has its own URL",
-    "Repository: github.com/yeraliyeva/tsis01-24B031020 · release tag v1.0",
+    "Website: https://yeraliyeva-anel-kbtu.wuaze.com",
+    "Repository: github.com/yeraliyeva/tsis01-24B031020 (to be created) · release tag v1.0",
 ], w=29)
 
 out = ROOT / "submission" / "05_presentation.pptx"
