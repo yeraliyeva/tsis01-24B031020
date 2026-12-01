@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All results below were produced on 2026-11-30 and 2026-12-01 on my laptop against the local copy of `src/` served by `python3 -m http.server`. The full table with steps, expected and actual results is [tests.csv](tests.csv) (28 tests, every AC-01 to AC-09 covered at least once). Tests on the deployed site and the test with another person have **not happened yet**; they are planned at the end of this file.
+All results below were produced on 2026-11-30 and 2026-12-01 on my laptop against the local copy of `src/` served by `python3 -m http.server`. The full table with steps, expected and actual results is [tests.csv](tests.csv) (43 tests, every AC-01 to AC-09 covered at least once). The deployed site was tested on 2026-12-01 (end of this file). The test with another person has **not happened yet**.
 
 ## Automated checks
 
@@ -52,30 +52,35 @@ Extra tests without an AC: translations (T-13, T-14), links (T-15), page metadat
 | D-05 | AI review F-13 | If `strings.js` failed to load, Send was enabled but crashed | `contact.js` stops early and Send stays disabled | commit c6e11da |
 | D-06 | AI review F-04, F-09, F-10, F-12 | No-JS notice only in English, active language shown by colour only, language button names without `lang`, "Main navigation navigation" in screen readers | Fixed as listed in [05_ai_review.md](05_ai_review.md) | commit 846aeb0 |
 | D-07 | T-06, T-07 | About and Activities still showed `[[FACT:...]]` placeholders | Facts typed in kk/ru/en on 2026-12-01; T-23 and T-24 PASS | commit 37978ee |
+| D-09 | Live check T-41 | The contact form links to a GitHub repository that does not exist yet (404) | Open: create the repository and enable Issues, then re-run `tests/live_check.mjs` | [live-check.txt](evidence/live-check.txt) |
 | D-08 | Me, privacy review | The `mailto:` form needed a published email address | Contact now goes through GitHub only; the form opens a public issue and warns about it | commit 37978ee, T-25, T-27 |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
 
 - **HTTPS:** InfinityFree's free SSL certificate plus a 301 redirect in `.htaccess` (with a guard against redirect loops behind a proxy). The site loads nothing from other hosts, so there is no mixed content; `check_site.py` fails on any `http://`. HSTS was considered and rejected for now (see 05_ai_review.md, R-06).
-- **Headers:** `.htaccess` sets `Content-Security-Policy` (only `'self'`, no inline scripts or styles), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `frame-ancestors 'self'`. Whether InfinityFree applies them is checked after deployment (D-T3 below).
+- **Headers:** `.htaccess` sets `Content-Security-Policy` (only `'self'`, no inline scripts or styles), `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `frame-ancestors 'self'`. InfinityFree applies them: verified on the live site (D-T3, T-34).
 - **Input validation:** the only input is the contact form. Required fields, length limits (`maxlength`, encoded-link limit of 4000 characters) and localized messages through the Constraint Validation API. User input is never written into the page as HTML; it only goes into `encodeURIComponent` for the GitHub issue link, so it cannot change the target or add parameters. The link opens with `noopener`. `?lang=` is checked against an allow-list.
 - **Secrets:** there are none. No API keys, no form service, no passwords. InfinityFree and GitHub credentials are never written into the repository. Before tagging I search the history: `git log -p | grep -iE "password|token|secret|ftp"`.
 - **Authentication:** none (`has_auth: false`), so no private content exists on the site.
+- **Hosting:** see the limitations in [06_deployment.md](06_deployment.md): anti-bot cookie, FTP 451 workaround for `strings.js`, the host-managed certificate.
 - **Graceful failure:** without JavaScript every page still shows English text, all links work and the menu stays expanded; the no-JS notice is in three languages. Blocked `localStorage` is caught; the language then travels only in the URL. Unknown URLs show the translated `404.html`.
 - **Backup:** the Git repository on GitHub is the source of truth; `src/` can be re-uploaded at any time. Release `v1.0` will be tagged.
 
-## Tests on the deployed site (planned)
+## Tests on the deployed site
 
-To run on the public HTTPS URL right after upload; results go into `tests.csv` as new rows.
+Run on 2026-12-01 against https://yeraliyeva-anel-kbtu.wuaze.com with `node tests/live_check.mjs`. `browser_check.py` cannot run there, because its harness has to be on the same origin as the pages; `live_check.mjs` drives the same headless Chromium through the DevTools protocol instead and repeats the important checks on the real host. Result: **94 passed, 1 failed** ([live-check.txt](evidence/live-check.txt), screenshots `docs/evidence/deployed-*.png`, rows T-29 to T-43 in tests.csv).
 
 | ID | Check | Result |
 | --- | --- | --- |
-| D-T1 | `http://` address redirects to `https://`, padlock shown, no redirect loop | |
-| D-T2 | All 6 pages and every asset load (Network panel: no 404 except the deliberate one) | |
-| D-T3 | `curl -I` shows CSP and other headers; no CSP errors in the console on all pages | |
-| D-T4 | KK, RU, EN on every page; Kazakh letters ә ғ қ ң ө ұ ү һ і render correctly | |
-| D-T5 | Menu, language switching and no sideways scroll on a real phone (375–390 px) | |
-| D-T6 | Contact form: errors, then the GitHub issue page opens pre-filled in a new tab (do not submit) | |
-| D-T7 | Unknown URL (also nested, e.g. `/a/b`) shows the translated 404 page | |
-| D-T8 | `/js/` does not list files | |
-| D-T9 | Firefox and Safari: language switching and layout | |
+| D-T1 | `http://` → server answers 301 to `https://`; certificate valid (TLS 1.3, ZeroSSL, covers the host); anti-bot cookie `__test` and `?i=1` reload on the first visit, as mentioned in the privacy statement | PASS (T-29, T-30, T-31) |
+| D-T2 | All pages and assets load, no `http://`, no other hosts | PASS (T-32, T-33) |
+| D-T3 | CSP, `nosniff`, `Referrer-Policy` sent; no console errors or CSP violations | PASS (T-34, T-35) |
+| D-T4 | 6 pages × KK/RU/EN: `<html lang>`, translated titles, no empty text or placeholders, Kazakh letters; language kept when following a link | PASS (T-36, T-37) |
+| D-T5 | 375 px: menu works and no sideways scrolling on 5 pages × 3 languages; 1280 px no overflow | PASS (T-38, T-36) |
+| D-T6 | Contact form: Russian errors; valid input builds the right GitHub issue link | PASS (T-39, T-40) |
+| D-T6 | The GitHub repository behind that link exists | **FAIL** (T-41): not created yet, GitHub answers 404 |
+| D-T7 | Unknown URL, also nested `/a/b/c`: status 404, translated and styled page | PASS (T-42) |
+| D-T8 | `/js/`, `/css/`, `/i18n/` do not list files (403) | PASS (T-43) |
+| D-T9 | Firefox and Safari | **Not run yet** (no Firefox or Safari automation on this machine; planned with my tester) |
+
+Kazakh letters checked by eye on the live screenshots `deployed-activities-kk-375.png` and `deployed-404-kk-desktop.png`: ә, ғ, қ, ң, ұ, ү, і render correctly with the system fonts (ө and һ do not appear in those two screenshots).

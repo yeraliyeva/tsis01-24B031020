@@ -18,6 +18,7 @@ A personal website for Anel Yeraliyeva (KBTU), in Kazakh, Russian and English, h
 python3 -m http.server 8000 -d src      # preview at http://localhost:8000/
 python3 tests/check_site.py             # static checks (markers, links, i18n keys, alt, http://, FACT tokens)
 python3 tests/browser_check.py          # headless Chrome: language switching, menu, 375 px overflow
+node tests/live_check.mjs               # deployed site: HTTPS, languages, 375 px, assets, headers, 404, form
 python3 tools/render_diagrams.py        # docs/diagrams/*.puml -> .png (HTTPS PlantUML server)
 python3 tools/build_pdf.py              # submission/01_Report.pdf and 03_AI_Evidence.pdf
 ```

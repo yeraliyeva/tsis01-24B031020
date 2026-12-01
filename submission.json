@@ -2,7 +2,7 @@
   "student_id": "24B031020",
   "full_name": "Yeraliyeva Anel",
   "group": "Software Engineering, Thursday 16:00–19:00",
-  "site_url": "https://",
+  "site_url": "https://yeraliyeva-anel-kbtu.wuaze.com",
   "repo_url": "https://github.com/yeraliyeva/tsis01-24B031020",
   "release_tag": "v1.0",
   "vibe_platform": "Claude Code (CLI)",
@@ -15,7 +15,8 @@
   "has_auth": false,
   "known_limitations": [
     "Contact form opens a pre-filled public GitHub issue in a new tab: visitors need a GitHub account and the message is public (the form warns about this in all three languages)",
-    "InfinityFree free plan: anti-bot browser check on first visit, hit limits, no server-side mail",
+    "InfinityFree free plan: on the first visit an anti-bot JavaScript check sets a __test cookie and reloads with ?i=1; tools without JavaScript cannot read the site",
+    "HTTPS uses InfinityFree's shared wuaze.com certificate (renewed by the host); no server-side mail; daily hit limits",
     "Search engines mostly see the English fallback text; Kazakh and Russian are applied by JavaScript",
     "Without JavaScript the site shows English only and the mobile menu stays expanded"
   ]

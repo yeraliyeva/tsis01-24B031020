@@ -1,60 +1,74 @@
 # Deployment and launch
 
-Status: **not deployed yet.** The steps below are the plan; the evidence slots are filled in after the upload. Nothing in this file is claimed before it happens.
+Status: **deployed on 2026-12-01** at https://yeraliyeva-anel-kbtu.wuaze.com and checked the same day with `tests/live_check.mjs` (94 passed, 1 failed, details below). The release tag `v1.0` does not exist yet, because the GitHub repository has not been created yet.
 
 ## Hosting platforms (all must use HTTPS)
 
 | Platform | Used for | HTTPS |
 | --- | --- | --- |
-| InfinityFree (free plan, free subdomain) | Hosting the website from `htdocs` | Free SSL certificate issued in the InfinityFree control panel, plus the HTTPS redirect in `src/.htaccess` |
-| GitHub | Public repository https://github.com/yeraliyeva/tsis01-24B031020 | Yes |
+| InfinityFree (free plan, free subdomain on `wuaze.com`) | Hosting the website from `htdocs` | Yes: certificate for `wuaze.com` issued by ZeroSSL, TLS 1.3, managed by InfinityFree; plus the 301 redirect in `src/.htaccess` (verified) |
+| GitHub | Public repository https://github.com/yeraliyeva/tsis01-24B031020 and the contact form's issues | Yes, but the repository **does not exist yet** (see limitations) |
 
-No other services are used: no CDN, no web fonts, no form service, no analytics.
+No other services are used: no CDN, no web fonts, no form service, no analytics. The live check confirmed that the pages request nothing from other hosts.
 
-## Deployment steps
+## Deployment steps (as done)
 
-1. Create an InfinityFree account (with a unique password, not stored anywhere in this repository) and a hosting account with a free subdomain, for example `24b031020.free.nf` or another free InfinityFree domain.
-2. In the control panel, open **SSL Certificates**, request the free certificate for the subdomain, add the CNAME record it asks for, wait until it is issued, then install it.
-3. Run the checks locally: `python3 tests/check_site.py` and `python3 tests/browser_check.py` must have 0 failures, and `grep -rn "\[\[FACT:" src/` must print nothing.
-4. Open the File Manager (or FTP), go into `htdocs`, delete the default placeholder file InfinityFree puts there, and upload the **contents** of `src/`: the six HTML files, `favicon.png`, `.htaccess`, and the `css/`, `i18n/`, `js/` folders.
-5. Open `http://` and `https://` versions of the address and check that the first redirects to the second.
-6. Run the hosted-site checks from [04_testing.md](04_testing.md) and fill in the table there.
-7. Create the release tag: `git tag v1.0` and `git push origin v1.0`, then record the SHA from `git rev-parse v1.0`.
+1. InfinityFree hosting account with the free subdomain `yeraliyeva-anel-kbtu.wuaze.com`. The password is not written anywhere in this repository.
+2. HTTPS: the subdomain is covered by the certificate InfinityFree provides for `wuaze.com` (issuer ZeroSSL ECC DV SSL CA 2), so no separate certificate request was needed.
+3. Local checks before upload: `python3 tests/check_site.py` (0 failed, no `[[FACT:` tokens) and `python3 tests/browser_check.py` (174 passed).
+4. Upload over FTP with explicit TLS (`curl --ssl-reqd`) to `ftpupload.net`: the contents of `src/` into `/htdocs`, including `.htaccess`, `favicon.png` and the `css/`, `i18n/`, `js/` folders. The default `index2.html` from InfinityFree was deleted.
+5. `i18n/strings.js` was refused three times by the FTP server with error 451. Workaround: uploaded as `strings.txt` and renamed to `strings.js` on the server; the size on the server (26 581 bytes) equals the local file.
+6. Checked the public URL in headless Chromium: `node tests/live_check.mjs` (results below and in [live-check.txt](evidence/live-check.txt)).
+7. Still to do: create the GitHub repository, push, `git tag v1.0`, `git push origin v1.0`, record `git rev-parse v1.0`.
 
 ## Public URL
 
-[[FACT:SITE_URL]] (filled after step 1)
+https://yeraliyeva-anel-kbtu.wuaze.com
 
 ## Release tag
 
-`v1.0`. Commit SHA: filled after step 7.
+`v1.0`, not created yet (no remote repository yet). Commit SHA: filled after step 7.
 
 ## Launch date
 
-Filled after step 4.
+2026-12-01
 
 ## Screenshots
 
-Saved in `docs/evidence/` after deployment, named `deployed-<page>-<lang>-<width>.png`:
+Taken from the live site by `tests/live_check.mjs` (reduced motion, headless Chromium):
 
 | Screenshot | File |
 | --- | --- |
-| Home, KK, desktop | |
-| About, RU, mobile 375 px | |
-| Contact, EN, mobile with error message | |
-| Browser address bar showing HTTPS | |
-
-Local screenshots of the same pages (before deployment) are in `docs/evidence/local-*.png`.
+| Home, KK, desktop | [deployed-home-kk-desktop.png](evidence/deployed-home-kk-desktop.png) |
+| About, RU, desktop | [deployed-about-ru-desktop.png](evidence/deployed-about-ru-desktop.png) |
+| Projects, EN, desktop | [deployed-projects-en-desktop.png](evidence/deployed-projects-en-desktop.png) |
+| Home, RU, 375 px, menu open | [deployed-home-ru-375-menu.png](evidence/deployed-home-ru-375-menu.png) |
+| Activities, KK, 375 px | [deployed-activities-kk-375.png](evidence/deployed-activities-kk-375.png) |
+| Contact, RU, 375 px, form errors | [deployed-contact-ru-375-error.png](evidence/deployed-contact-ru-375-error.png) |
+| Unknown URL, KK (404 page) | [deployed-404-kk-desktop.png](evidence/deployed-404-kk-desktop.png) |
 
 ## Checks on hosted site
 
-See "Tests on the deployed site" in [04_testing.md](04_testing.md): every language, every navigation path, assets, the form and the mobile layout, on the public HTTPS URL.
+Full list in [live-check.txt](evidence/live-check.txt); summary in "Tests on the deployed site" in [04_testing.md](04_testing.md) and rows T-29 to T-43 in [tests.csv](tests.csv).
+
+- `http://` is answered by the server with **301** to `https://` (checked without the browser's own HTTPS upgrade, which otherwise shows up as an internal 307).
+- Certificate valid, TLS 1.3, host name covered.
+- All 6 pages × 3 languages: correct `<html lang>` and translated title, no empty text, no placeholders, Kazakh letters present, no horizontal scrolling at 1280 px.
+- All 5 main pages × 3 languages at 375 px: menu button visible, navigation folded, opens with 5 links, no sideways scrolling.
+- Every asset loads, no `http://` requests, no requests to other hosts, no console errors or CSP violations.
+- `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` headers are sent, so `.htaccess` is honoured.
+- Unknown URLs (also nested `/a/b/c`) return status 404 with the translated, styled 404 page.
+- `/js/`, `/css/`, `/i18n/` return 403, no directory listing.
+- Contact form: errors in Russian, a valid message builds the correct GitHub issue link. **FAIL:** the repository behind it does not exist yet, so GitHub answers 404.
 
 ## Hosting limitations
 
-Known before deployment, from the InfinityFree free plan:
+What I actually ran into on 2026-12-01:
 
-- No PHP `mail()`, which is one reason the contact form opens a public GitHub issue instead (design decision D4).
-- InfinityFree adds a browser check (a small JavaScript/cookie test) on the first visit. Some automated tools and very old browsers cannot pass it; the privacy statement mentions the hosting cookie.
-- Daily hit limits and occasional slow first responses on the free plan.
-- Whether `mod_headers` rules in `.htaccess` (CSP and other headers) are honoured has to be checked on the live site with the browser's network panel; if not, the site still works, only without those headers.
+- **FTP refused `strings.js` (error 451)** three times; renaming after upload worked. Any future change to `strings.js` has to use the same workaround.
+- **Anti-bot check:** on the first visit InfinityFree serves a small JavaScript page that sets a cookie `__test` and reloads with `?i=1`. Browsers pass it automatically; plain `curl` gets an empty reply, and tools that do not run JavaScript cannot read the site. The cookie is set by the host, not by my code; the privacy statement says the host may set its own technical cookies.
+- **Certificate is the host's shared one** for `wuaze.com`, valid until 2026-12-13 at the time of the check. Renewal is done by InfinityFree, not by me; this is also why I rejected HSTS (R-06 in [05_ai_review.md](05_ai_review.md)).
+- **New subdomains can take up to 72 hours** to resolve everywhere (DNS propagation), so some networks may not see the site immediately after creation.
+- No PHP `mail()` on the free plan, which is one reason the contact form opens a public GitHub issue instead (design decision D4).
+- Daily hit limits and occasionally slow first responses on the free plan.
+- **The contact form depends on GitHub:** until the repository `yeraliyeva/tsis01-24B031020` is created and Issues are enabled, the "Continue on GitHub" link leads to a GitHub 404 page.
