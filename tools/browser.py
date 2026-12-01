@@ -32,3 +32,11 @@ def find_chrome():
 def command(profile_dir, *extra):
     """Full command line: binary, safe flags, a private profile, then the caller's arguments."""
     return [find_chrome(), *FLAGS, "--user-data-dir=" + str(profile_dir), *extra]
+
+
+if __name__ == "__main__":
+    # Prints the full command as JSON, so non-Python scripts (tests/live_check.mjs) use the same flags.
+    import json
+    import sys
+
+    print(json.dumps(command(sys.argv[1], *sys.argv[2:])))
