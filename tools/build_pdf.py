@@ -51,9 +51,13 @@ def fix_links(md, base):
 
 def to_pdf(parts, out, title):
     md = "\n\n".join(f'<div class="part"></div>\n\n{p}' if i else p for i, p in enumerate(parts))
-    html = subprocess.run(["npx", "-y", "marked@15.0.12", "--gfm"], input=md, capture_output=True,
-                          text=True, check=True).stdout
     with tempfile.TemporaryDirectory() as tmp:
+        # marked writes to a file: Node may cut piped stdout at 64 KB when it exits
+        source, converted = pathlib.Path(tmp) / "in.md", pathlib.Path(tmp) / "out.html"
+        source.write_text(md, encoding="utf-8")
+        subprocess.run(["npx", "-y", "marked@15.0.12", "--gfm", "-i", str(source), "-o", str(converted)],
+                       check=True, capture_output=True)
+        html = converted.read_text(encoding="utf-8")
         page = pathlib.Path(tmp) / "report.html"
         page.write_text(f'<!doctype html><html><head><meta charset="utf-8"><title>{title}</title>'
                         f"<style>{CSS}</style></head><body>{html}</body></html>", encoding="utf-8")
