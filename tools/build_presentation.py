@@ -162,7 +162,7 @@ card(s, 22.1, 4.6, 9.5, 5.5, "2 → PASS", "About and Activities failed while my
 text(s, Emu(int(1.5 * CM)), Emu(int(11.2 * CM)), Emu(int(30 * CM)), Emu(int(5 * CM)), [
     "Static checker: markers, links, http://, alt text, identical translation keys, English fallback = dictionary",
     "Real defect found by my own test: the browser check read an HTML comment instead of the results",
-    "Deployed site (tests/live_check.mjs): 94 passed, 1 failed: the GitHub repo for the form does not exist yet",
+    "Deployed site (tests/live_check.mjs): 95 passed; the one launch-day failure (no GitHub repo yet) is fixed",
 ], 15)
 
 # 8 AI workflow
@@ -181,7 +181,7 @@ bullets(s, [
     "Keeping three languages in sync: solved with one dictionary and a checker that fails on gaps",
     "Testing the contact form without opening tabs: window.open is replaced inside the test frame",
     "Headless screenshots lied about the mobile layout; measuring inside an iframe did not",
-    "Not done yet: GitHub repository (form link 404s), manual test with a classmate, Firefox/Safari, teacher checkpoints",
+    "Not done yet: manual test with a classmate, Firefox/Safari, teacher checkpoints",
     "Without JavaScript the site is English only; Firefox and Safari not tested yet",
 ], w=29)
 
@@ -189,10 +189,10 @@ bullets(s, [
 s = slide("Summary and next steps", "Report in one slide")
 bullets(s, [
     "Requirements → design → AI-generated code → tests → review → fixes, all traceable by ID and commit",
-    "Next: create the repo, re-run the live check, test with a classmate in Firefox and Safari",
+    "Next: test with a classmate in Firefox and Safari, record the teacher checkpoints",
     "Later: generate /kk/, /ru/, /en/ pages from the dictionary, so every language has its own URL",
     "Website: https://yeraliyeva-anel-kbtu.wuaze.com",
-    "Repository: github.com/yeraliyeva/tsis01-24B031020 (to be created) · release tag v1.0",
+    "Repository: github.com/yeraliyeva/tsis01-24B031020 · release tag v1.0",
 ], w=29)
 
 out = ROOT / "submission" / "05_presentation.pptx"
