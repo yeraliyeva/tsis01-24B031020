@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All results below were produced on 2026-11-30 and 2026-12-01 on my laptop against the local copy of `src/` served by `python3 -m http.server`. The full table with steps, expected and actual results is [tests.csv](tests.csv) (43 tests, every AC-01 to AC-09 covered at least once). The deployed site was tested on 2026-12-01 (end of this file). The test with another person has **not happened yet**.
+All results below were produced on 2026-11-30 and 2026-12-01 on my laptop against the local copy of `src/` served by `python3 -m http.server`. The full table with steps, expected and actual results is [tests.csv](tests.csv) (44 tests, every AC-01 to AC-09 covered at least once). The deployed site was tested on 2026-12-01 and again on 2026-12-02 (end of this file). The test with another person has **not happened yet**.
 
 ## Automated checks
 
@@ -52,7 +52,7 @@ Extra tests without an AC: translations (T-13, T-14), links (T-15), page metadat
 | D-05 | AI review F-13 | If `strings.js` failed to load, Send was enabled but crashed | `contact.js` stops early and Send stays disabled | commit c6e11da |
 | D-06 | AI review F-04, F-09, F-10, F-12 | No-JS notice only in English, active language shown by colour only, language button names without `lang`, "Main navigation navigation" in screen readers | Fixed as listed in [05_ai_review.md](05_ai_review.md) | commit 846aeb0 |
 | D-07 | T-06, T-07 | About and Activities still showed `[[FACT:...]]` placeholders | Facts typed in kk/ru/en on 2026-12-01; T-23 and T-24 PASS | commit 37978ee |
-| D-09 | Live check T-41 | The contact form links to a GitHub repository that does not exist yet (404) | Open: create the repository and enable Issues, then re-run `tests/live_check.mjs` | [live-check.txt](evidence/live-check.txt) |
+| D-09 | Live check T-41 | The contact form links to a GitHub repository that does not exist yet (404) | Closed 2026-12-02: repository created with Issues enabled; re-run T-44 PASS | [live-check-first-run.txt](evidence/live-check-first-run.txt), [live-check.txt](evidence/live-check.txt) |
 | D-08 | Me, privacy review | The `mailto:` form needed a published email address | Contact now goes through GitHub only; the form opens a public issue and warns about it | commit 37978ee, T-25, T-27 |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
@@ -68,7 +68,7 @@ Extra tests without an AC: translations (T-13, T-14), links (T-15), page metadat
 
 ## Tests on the deployed site
 
-Run on 2026-12-01 against https://yeraliyeva-anel-kbtu.wuaze.com with `node tests/live_check.mjs`. `browser_check.py` cannot run there, because its harness has to be on the same origin as the pages; `live_check.mjs` drives the same headless Chromium through the DevTools protocol instead and repeats the important checks on the real host. Result: **94 passed, 1 failed** ([live-check.txt](evidence/live-check.txt), screenshots `docs/evidence/deployed-*.png`, rows T-29 to T-43 in tests.csv).
+Run first on 2026-12-01 and again on 2026-12-02 against https://yeraliyeva-anel-kbtu.wuaze.com with `node tests/live_check.mjs`. `browser_check.py` cannot run there, because its harness has to be on the same origin as the pages; `live_check.mjs` drives the same headless Chromium through the DevTools protocol instead and repeats the important checks on the real host. Result: 94 passed, 1 failed on the first run ([live-check-first-run.txt](evidence/live-check-first-run.txt)); after the GitHub repository was created, **95 passed, 0 failed** ([live-check.txt](evidence/live-check.txt)). Screenshots `docs/evidence/deployed-*.png`, rows T-29 to T-44 in tests.csv.
 
 | ID | Check | Result |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ Run on 2026-12-01 against https://yeraliyeva-anel-kbtu.wuaze.com with `node test
 | D-T4 | 6 pages × KK/RU/EN: `<html lang>`, translated titles, no empty text or placeholders, Kazakh letters; language kept when following a link | PASS (T-36, T-37) |
 | D-T5 | 375 px: menu works and no sideways scrolling on 5 pages × 3 languages; 1280 px no overflow | PASS (T-38, T-36) |
 | D-T6 | Contact form: Russian errors; valid input builds the right GitHub issue link | PASS (T-39, T-40) |
-| D-T6 | The GitHub repository behind that link exists | **FAIL** (T-41): not created yet, GitHub answers 404 |
+| D-T6 | The GitHub repository behind that link exists with Issues enabled | FAIL on 2026-12-01 (T-41, not created yet), PASS on 2026-12-02 (T-44) |
 | D-T7 | Unknown URL, also nested `/a/b/c`: status 404, translated and styled page | PASS (T-42) |
 | D-T8 | `/js/`, `/css/`, `/i18n/` do not list files (403) | PASS (T-43) |
 | D-T9 | Firefox and Safari | **Not run yet** (no Firefox or Safari automation on this machine; planned with my tester) |

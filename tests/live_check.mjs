@@ -197,8 +197,9 @@ await sleep(200);
 const opened = await js('window.__opened');
 check('D-T6', 'valid form opens one pre-filled GitHub issue link in a new tab with noopener',
   opened.length === 1 && opened[0][0].startsWith(ISSUES + '?title=') && opened[0][1] === '_blank' && /noopener/.test(opened[0][2]), JSON.stringify(opened));
-const repo = await fetch(ISSUES.replace('/issues/new', ''), { redirect: 'follow' }).then((r) => r.status).catch((e) => 'error ' + e.message);
-check('D-T6', 'the GitHub repository behind the issue link exists', repo === 200, 'https://github.com/yeraliyeva/tsis01-24B031020 answered ' + repo);
+// The issues list is 404 both when the repository is missing and when Issues are switched off.
+const repo = await fetch(ISSUES.replace('/new', ''), { redirect: 'follow' }).then((r) => r.status).catch((e) => 'error ' + e.message);
+check('D-T6', 'the GitHub repository behind the issue link exists and has Issues enabled', repo === 200, ISSUES.replace('/new', '') + ' answered ' + repo);
 
 // ---- D-T7: 404 pages ----
 await desktop();

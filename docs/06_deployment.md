@@ -1,13 +1,13 @@
 # Deployment and launch
 
-Status: **deployed on 2026-12-01** at https://yeraliyeva-anel-kbtu.wuaze.com and checked the same day with `tests/live_check.mjs` (94 passed, 1 failed, details below). The release tag `v1.0` does not exist yet, because the GitHub repository has not been created yet.
+Status: **deployed on 2026-12-01** at https://yeraliyeva-anel-kbtu.wuaze.com and checked with `tests/live_check.mjs`: 94 passed, 1 failed on 2026-12-01 (the GitHub repository for the contact form did not exist yet); after the repository was created, **95 passed, 0 failed** on 2026-12-02. The release tag `v1.0` is set when the final version is pushed.
 
 ## Hosting platforms (all must use HTTPS)
 
 | Platform | Used for | HTTPS |
 | --- | --- | --- |
 | InfinityFree (free plan, free subdomain on `wuaze.com`) | Hosting the website from `htdocs` | Yes: certificate for `wuaze.com` issued by ZeroSSL, TLS 1.3, managed by InfinityFree; plus the 301 redirect in `src/.htaccess` (verified) |
-| GitHub | Public repository https://github.com/yeraliyeva/tsis01-24B031020 and the contact form's issues | Yes, but the repository **does not exist yet** (see limitations) |
+| GitHub | Public repository https://github.com/yeraliyeva/tsis01-24B031020 and the contact form's issues | Yes; public since 2026-12-02, Issues enabled |
 
 No other services are used: no CDN, no web fonts, no form service, no analytics. The live check confirmed that the pages request nothing from other hosts.
 
@@ -19,7 +19,8 @@ No other services are used: no CDN, no web fonts, no form service, no analytics.
 4. Upload over FTP with explicit TLS (`curl --ssl-reqd`) to `ftpupload.net`: the contents of `src/` into `/htdocs`, including `.htaccess`, `favicon.png` and the `css/`, `i18n/`, `js/` folders. The default `index2.html` from InfinityFree was deleted.
 5. `i18n/strings.js` was refused three times by the FTP server with error 451. Workaround: uploaded as `strings.txt` and renamed to `strings.js` on the server; the size on the server (26 581 bytes) equals the local file.
 6. Checked the public URL in headless Chromium: `node tests/live_check.mjs` (results below and in [live-check.txt](evidence/live-check.txt)).
-7. Still to do: create the GitHub repository, push, `git tag v1.0`, `git push origin v1.0`, record `git rev-parse v1.0`.
+7. 2026-12-02: created the public repository `yeraliyeva/tsis01-24B031020` with Issues enabled, pushed `main`, re-ran `node tests/live_check.mjs`: 95 passed, 0 failed.
+8. At submission: `git tag v1.0`, `git push origin v1.0`, `git rev-parse v1.0`.
 
 ## Public URL
 
@@ -27,7 +28,7 @@ https://yeraliyeva-anel-kbtu.wuaze.com
 
 ## Release tag
 
-`v1.0`, not created yet (no remote repository yet). Commit SHA: filled after step 7.
+`v1.0`, set on the final commit at submission (step 8). Commit SHA: `git rev-parse v1.0`.
 
 ## Launch date
 
@@ -49,7 +50,7 @@ Taken from the live site by `tests/live_check.mjs` (reduced motion, headless Chr
 
 ## Checks on hosted site
 
-Full list in [live-check.txt](evidence/live-check.txt); summary in "Tests on the deployed site" in [04_testing.md](04_testing.md) and rows T-29 to T-43 in [tests.csv](tests.csv).
+Full list in [live-check.txt](evidence/live-check.txt) (2026-12-02; the first run of 2026-12-01 is in [live-check-first-run.txt](evidence/live-check-first-run.txt)); summary in "Tests on the deployed site" in [04_testing.md](04_testing.md) and rows T-29 to T-44 in [tests.csv](tests.csv).
 
 - `http://` is answered by the server with **301** to `https://` (checked without the browser's own HTTPS upgrade, which otherwise shows up as an internal 307).
 - Certificate valid, TLS 1.3, host name covered.
@@ -59,7 +60,7 @@ Full list in [live-check.txt](evidence/live-check.txt); summary in "Tests on the
 - `Content-Security-Policy`, `X-Content-Type-Options`, `Referrer-Policy` headers are sent, so `.htaccess` is honoured.
 - Unknown URLs (also nested `/a/b/c`) return status 404 with the translated, styled 404 page.
 - `/js/`, `/css/`, `/i18n/` return 403, no directory listing.
-- Contact form: errors in Russian, a valid message builds the correct GitHub issue link. **FAIL:** the repository behind it does not exist yet, so GitHub answers 404.
+- Contact form: errors in Russian, a valid message builds the correct GitHub issue link. On 2026-12-01 this failed because the repository did not exist yet (GitHub 404, T-41); on 2026-12-02 the issues page of the new repository answers 200 (T-44).
 
 ## Hosting limitations
 
@@ -71,4 +72,4 @@ What I actually ran into on 2026-12-01:
 - **New subdomains can take up to 72 hours** to resolve everywhere (DNS propagation), so some networks may not see the site immediately after creation.
 - No PHP `mail()` on the free plan, which is one reason the contact form opens a public GitHub issue instead (design decision D4).
 - Daily hit limits and occasionally slow first responses on the free plan.
-- **The contact form depends on GitHub:** until the repository `yeraliyeva/tsis01-24B031020` is created and Issues are enabled, the "Continue on GitHub" link leads to a GitHub 404 page.
+- **The contact form depends on GitHub:** it works only while the repository `yeraliyeva/tsis01-24B031020` stays public with Issues enabled; on launch day, before the repository existed, the link led to a GitHub 404 page.

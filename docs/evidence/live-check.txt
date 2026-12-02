@@ -1,4 +1,4 @@
-Live check of https://yeraliyeva-anel-kbtu.wuaze.com, 2026-12-01 13:58 UTC
+Live check of https://yeraliyeva-anel-kbtu.wuaze.com, 2026-12-02 05:49 UTC
 
 INFO  D-T1   document requests for http://yeraliyeva-anel-kbtu.wuaze.com/ -- http://yeraliyeva-anel-kbtu.wuaze.com/ | 307 -> https://yeraliyeva-anel-kbtu.wuaze.com/ | https://yeraliyeva-anel-kbtu.wuaze.com/?i=1
 PASS  D-T1   http:// ends on https://
@@ -93,7 +93,7 @@ PASS  D-T5   contact.html en 375px: menu button shown, nav folded, opens with 5 
 PASS  D-T4   KK chosen on Home, Projects opened from the menu is Kazakh
 PASS  D-T6   empty form (RU): Russian error, nothing opened
 PASS  D-T6   valid form opens one pre-filled GitHub issue link in a new tab with noopener
-FAIL  D-T6   the GitHub repository behind the issue link exists -- https://github.com/yeraliyeva/tsis01-24B031020 answered 404
+PASS  D-T6   the GitHub repository behind the issue link exists and has Issues enabled
 PASS  D-T7   /nope-does-not-exist.html: status 404 and the translated, styled 404 page
 PASS  D-T7   /a/b/c: status 404 and the translated, styled 404 page
 PASS  D-T8   /js/ does not list files
@@ -103,4 +103,4 @@ INFO  D-T8   /css/ status -- 403
 PASS  D-T8   /i18n/ does not list files
 INFO  D-T8   /i18n/ status -- 403
 
-94 passed, 1 failed
+95 passed, 0 failed

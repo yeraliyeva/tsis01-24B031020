@@ -1,0 +1,106 @@
+Live check of https://yeraliyeva-anel-kbtu.wuaze.com, 2026-12-01 13:58 UTC
+
+INFO  D-T1   document requests for http://yeraliyeva-anel-kbtu.wuaze.com/ -- http://yeraliyeva-anel-kbtu.wuaze.com/ | 307 -> https://yeraliyeva-anel-kbtu.wuaze.com/ | https://yeraliyeva-anel-kbtu.wuaze.com/?i=1
+PASS  D-T1   http:// ends on https://
+INFO  D-T1   certificate -- TLS 1.3, subject wuaze.com, issuer ZeroSSL ECC DV SSL CA 2, valid to 2026-12-13
+PASS  D-T1   certificate is valid now and matches the host
+PASS  D-T1   host added ?i=1 on the first visit (anti-bot check)
+INFO  D-T1   cookies set for the site -- __test
+PASS  D-T1   the server itself answers http:// with a 301 to https://
+PASS  D-T4   index.html kk 1280px: <html lang> and translated title
+PASS  D-T4   index.html kk 1280px: no empty text, no placeholders
+PASS  D-T4   index.html kk 1280px: Kazakh letters present in the page text
+PASS  D-T5   index.html kk 1280px: no horizontal scrolling
+PASS  D-T4   index.html ru 1280px: <html lang> and translated title
+PASS  D-T4   index.html ru 1280px: no empty text, no placeholders
+PASS  D-T5   index.html ru 1280px: no horizontal scrolling
+PASS  D-T4   index.html en 1280px: <html lang> and translated title
+PASS  D-T4   index.html en 1280px: no empty text, no placeholders
+PASS  D-T5   index.html en 1280px: no horizontal scrolling
+PASS  D-T4   about.html kk 1280px: <html lang> and translated title
+PASS  D-T4   about.html kk 1280px: no empty text, no placeholders
+PASS  D-T4   about.html kk 1280px: Kazakh letters present in the page text
+PASS  D-T5   about.html kk 1280px: no horizontal scrolling
+PASS  D-T4   about.html ru 1280px: <html lang> and translated title
+PASS  D-T4   about.html ru 1280px: no empty text, no placeholders
+PASS  D-T5   about.html ru 1280px: no horizontal scrolling
+PASS  D-T4   about.html en 1280px: <html lang> and translated title
+PASS  D-T4   about.html en 1280px: no empty text, no placeholders
+PASS  D-T5   about.html en 1280px: no horizontal scrolling
+PASS  D-T4   activities.html kk 1280px: <html lang> and translated title
+PASS  D-T4   activities.html kk 1280px: no empty text, no placeholders
+PASS  D-T4   activities.html kk 1280px: Kazakh letters present in the page text
+PASS  D-T5   activities.html kk 1280px: no horizontal scrolling
+PASS  D-T4   activities.html ru 1280px: <html lang> and translated title
+PASS  D-T4   activities.html ru 1280px: no empty text, no placeholders
+PASS  D-T5   activities.html ru 1280px: no horizontal scrolling
+PASS  D-T4   activities.html en 1280px: <html lang> and translated title
+PASS  D-T4   activities.html en 1280px: no empty text, no placeholders
+PASS  D-T5   activities.html en 1280px: no horizontal scrolling
+PASS  D-T4   projects.html kk 1280px: <html lang> and translated title
+PASS  D-T4   projects.html kk 1280px: no empty text, no placeholders
+PASS  D-T4   projects.html kk 1280px: Kazakh letters present in the page text
+PASS  D-T5   projects.html kk 1280px: no horizontal scrolling
+PASS  D-T4   projects.html ru 1280px: <html lang> and translated title
+PASS  D-T4   projects.html ru 1280px: no empty text, no placeholders
+PASS  D-T5   projects.html ru 1280px: no horizontal scrolling
+PASS  D-T4   projects.html en 1280px: <html lang> and translated title
+PASS  D-T4   projects.html en 1280px: no empty text, no placeholders
+PASS  D-T5   projects.html en 1280px: no horizontal scrolling
+PASS  D-T4   contact.html kk 1280px: <html lang> and translated title
+PASS  D-T4   contact.html kk 1280px: no empty text, no placeholders
+PASS  D-T4   contact.html kk 1280px: Kazakh letters present in the page text
+PASS  D-T5   contact.html kk 1280px: no horizontal scrolling
+PASS  D-T4   contact.html ru 1280px: <html lang> and translated title
+PASS  D-T4   contact.html ru 1280px: no empty text, no placeholders
+PASS  D-T5   contact.html ru 1280px: no horizontal scrolling
+PASS  D-T4   contact.html en 1280px: <html lang> and translated title
+PASS  D-T4   contact.html en 1280px: no empty text, no placeholders
+PASS  D-T5   contact.html en 1280px: no horizontal scrolling
+PASS  D-T4   nope-does-not-exist.html kk 1280px: <html lang> and translated title
+PASS  D-T4   nope-does-not-exist.html kk 1280px: no empty text, no placeholders
+PASS  D-T4   nope-does-not-exist.html kk 1280px: Kazakh letters present in the page text
+PASS  D-T5   nope-does-not-exist.html kk 1280px: no horizontal scrolling
+PASS  D-T4   nope-does-not-exist.html ru 1280px: <html lang> and translated title
+PASS  D-T4   nope-does-not-exist.html ru 1280px: no empty text, no placeholders
+PASS  D-T5   nope-does-not-exist.html ru 1280px: no horizontal scrolling
+PASS  D-T4   nope-does-not-exist.html en 1280px: <html lang> and translated title
+PASS  D-T4   nope-does-not-exist.html en 1280px: no empty text, no placeholders
+PASS  D-T5   nope-does-not-exist.html en 1280px: no horizontal scrolling
+PASS  D-T2   all assets load (12 distinct URLs)
+PASS  D-T2   no requests to other hosts
+PASS  D-T2   no http:// requests
+PASS  D-T3   header content-security-policy
+PASS  D-T3   header x-content-type-options
+PASS  D-T3   header referrer-policy
+INFO  D-T3   server -- openresty
+PASS  D-T3   no console errors or CSP violations on any page
+PASS  D-T5   index.html kk 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   index.html ru 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   index.html en 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   about.html kk 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   about.html ru 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   about.html en 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   activities.html kk 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   activities.html ru 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   activities.html en 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   projects.html kk 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   projects.html ru 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   projects.html en 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   contact.html kk 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   contact.html ru 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T5   contact.html en 375px: menu button shown, nav folded, opens with 5 links, no sideways scroll
+PASS  D-T4   KK chosen on Home, Projects opened from the menu is Kazakh
+PASS  D-T6   empty form (RU): Russian error, nothing opened
+PASS  D-T6   valid form opens one pre-filled GitHub issue link in a new tab with noopener
+FAIL  D-T6   the GitHub repository behind the issue link exists -- https://github.com/yeraliyeva/tsis01-24B031020 answered 404
+PASS  D-T7   /nope-does-not-exist.html: status 404 and the translated, styled 404 page
+PASS  D-T7   /a/b/c: status 404 and the translated, styled 404 page
+PASS  D-T8   /js/ does not list files
+INFO  D-T8   /js/ status -- 403
+PASS  D-T8   /css/ does not list files
+INFO  D-T8   /css/ status -- 403
+PASS  D-T8   /i18n/ does not list files
+INFO  D-T8   /i18n/ status -- 403
+
+94 passed, 1 failed
