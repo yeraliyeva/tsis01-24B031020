@@ -5,6 +5,7 @@ Needs Node (npx, for the `marked` Markdown converter) and Chromium/Chrome (headl
 Usage: python3 tools/build_pdf.py
 """
 import csv
+import json
 import pathlib
 import posixpath
 import re
@@ -68,9 +69,10 @@ def to_pdf(parts, out, title):
 
 def main():
     docs, sub = ROOT / "docs", ROOT / "submission"
+    group = json.loads((ROOT / "submission.json").read_text("utf-8"))["group"]
     info = (
         '<div class="cover">\n\n# TSIS #01: Personal website\n\n'
-        "Anel Yeraliyeva · 24B031020 · Software Engineering, KBTU\n\n"
+        f"Anel Yeraliyeva · 24B031020 · group {group} · Software Engineering, KBTU\n\n"
         "Repository: https://github.com/yeraliyeva/tsis01-24B031020 (release tag v1.0)\n\n</div>"
     )
     report = [info]
