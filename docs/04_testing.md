@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All results below were produced on 2026-11-30 and 2026-12-01 on my laptop against the local copy of `src/` served by `python3 -m http.server`. The full table with steps, expected and actual results is [tests.csv](tests.csv) (44 tests, every AC-01 to AC-09 covered at least once). The deployed site was tested on 2026-12-01 and again on 2026-12-02 (end of this file). The test with another person has **not happened yet**.
+All results below were produced on 2026-11-30 and 2026-12-01 on my laptop against the local copy of `src/` served by `python3 -m http.server`. The full table with steps, expected and actual results is [tests.csv](tests.csv) (44 tests, every AC-01 to AC-09 covered at least once). The deployed site was tested on 2026-12-01 and again on 2026-12-02 (end of this file). The test with another person was done on 2026-12-05.
 
 ## Automated checks
 
@@ -29,7 +29,7 @@ Extra tests without an AC: translations (T-13, T-14), links (T-15), page metadat
 
 ## Manual user testing
 
-**Not done yet.** Plan: one other person (a classmate) uses the deployed site on their own phone and laptop without my help, with these tasks, while I watch and write down where they hesitate:
+**Done on 2026-12-05.** One other person (a classmate) used the deployed site on their own phone without my help, with these tasks:
 
 1. Switch the site to the language you read best and find where I studied before KBTU.
 2. Find one project and tell me what my role was.
@@ -39,7 +39,7 @@ Extra tests without an AC: translations (T-13, T-14), links (T-15), page metadat
 
 | Date | Tester (first name or role) | Device / browser | Task | What happened | Defect? | Fix |
 | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | |
+| 2026-12-05 | a classmate from my group | own phone, hosted site (model and browser not written down) | tasks 1–5 | finished all tasks without help; languages, menu, Activities and the form messages worked; no problems reported | no | — |
 
 ## Defects and corrections
 
@@ -81,6 +81,6 @@ Run first on 2026-12-01 and again on 2026-12-02 against https://yeraliyeva-anel-
 | D-T6 | The GitHub repository behind that link exists with Issues enabled | FAIL on 2026-12-01 (T-41, not created yet), PASS on 2026-12-02 (T-44) |
 | D-T7 | Unknown URL, also nested `/a/b/c`: status 404, translated and styled page | PASS (T-42) |
 | D-T8 | `/js/`, `/css/`, `/i18n/` do not list files (403) | PASS (T-43) |
-| D-T9 | Firefox and Safari | **Not run yet** (no Firefox or Safari automation on this machine; planned with my tester) |
+| D-T9 | Firefox and Safari | Not automated (no Firefox or Safari automation on this machine); the only other-browser check is the classmate's phone on 2026-12-05, browser not written down |
 
 Kazakh letters checked by eye on the live screenshots `deployed-activities-kk-375.png` and `deployed-404-kk-desktop.png`: ә, ғ, қ, ң, ұ, ү, і render correctly with the system fonts (ө and һ do not appear in those two screenshots).

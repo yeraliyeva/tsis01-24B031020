@@ -181,7 +181,7 @@ bullets(s, [
     "Keeping three languages in sync: solved with one dictionary and a checker that fails on gaps",
     "Testing the contact form without opening tabs: window.open is replaced inside the test frame",
     "Headless screenshots lied about the mobile layout; measuring inside an iframe did not",
-    "Not done yet: manual test with a classmate, Firefox/Safari, teacher checkpoints",
+    "A classmate tested the live site on a phone only on 5 Dec; no teacher checkpoint was held",
     "Without JavaScript the site is English only; Firefox and Safari not tested yet",
 ], w=29)
 
@@ -189,7 +189,7 @@ bullets(s, [
 s = slide("Summary and next steps", "Report in one slide")
 bullets(s, [
     "Requirements → design → AI-generated code → tests → review → fixes, all traceable by ID and commit",
-    "Next: test with a classmate in Firefox and Safari, record the teacher checkpoints",
+    "Next: automated Firefox and Safari checks, an earlier test with real users",
     "Later: generate /kk/, /ru/, /en/ pages from the dictionary, so every language has its own URL",
     "Website: https://yeraliyeva-anel-kbtu.wuaze.com",
     "Repository: github.com/yeraliyeva/tsis01-24B031020 · release tag v1.0",
