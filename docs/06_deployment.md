@@ -66,7 +66,7 @@ Full list in [live-check.txt](evidence/live-check.txt) (2026-12-02; the first ru
 
 What I actually ran into on 2026-12-01:
 
-- **FTP refused `strings.js` (error 451)** three times; renaming after upload worked. Any future change to `strings.js` has to use the same workaround.
+- **FTP refused `strings.js` (error 451)** three times; renaming after upload worked. On 2026-12-05, after I added chess and baking to my hobbies, the rename trick failed too: every whole-file upload aborted with 451 and left `strings.js` empty on the server, so the live site briefly had no text. Both halves of the file uploaded fine on their own, so I uploaded the first half, appended the second (FTP `APPE`), checked that the SHA-1 on the server matched my local file and renamed it to `strings.js`. The live check then passed 95/95.
 - **Anti-bot check:** on the first visit InfinityFree serves a small JavaScript page that sets a cookie `__test` and reloads with `?i=1`. Browsers pass it automatically; plain `curl` gets an empty reply, and tools that do not run JavaScript cannot read the site. The cookie is set by the host, not by my code; the privacy statement says the host may set its own technical cookies.
 - **Certificate is the host's shared one** for `wuaze.com`, valid until 2026-12-13 at the time of the check. Renewal is done by InfinityFree, not by me; this is also why I rejected HSTS (R-06 in [05_ai_review.md](05_ai_review.md)).
 - **New subdomains can take up to 72 hours** to resolve everywhere (DNS propagation), so some networks may not see the site immediately after creation.

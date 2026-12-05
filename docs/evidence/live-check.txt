@@ -1,8 +1,8 @@
-Live check of https://yeraliyeva-anel-kbtu.wuaze.com, 2026-12-02 05:49 UTC
+Live check of https://yeraliyeva-anel-kbtu.wuaze.com, 2026-12-05 09:40 UTC
 
 INFO  D-T1   document requests for http://yeraliyeva-anel-kbtu.wuaze.com/ -- http://yeraliyeva-anel-kbtu.wuaze.com/ | 307 -> https://yeraliyeva-anel-kbtu.wuaze.com/ | https://yeraliyeva-anel-kbtu.wuaze.com/?i=1
 PASS  D-T1   http:// ends on https://
-INFO  D-T1   certificate -- TLS 1.3, subject wuaze.com, issuer ZeroSSL ECC DV SSL CA 2, valid to 2026-12-13
+INFO  D-T1   certificate -- TLS 1.3, subject wuaze.com, issuer ZeroSSL ECC DV SSL CA 2, valid to 2027-03-03
 PASS  D-T1   certificate is valid now and matches the host
 PASS  D-T1   host added ?i=1 on the first visit (anti-bot check)
 INFO  D-T1   cookies set for the site -- __test

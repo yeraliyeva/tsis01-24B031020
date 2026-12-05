@@ -1,4 +1,4 @@
-Browser check, 2026-12-01 17:17
+Browser check, 2026-12-05 14:37
 
 PASS  AC-01  <html lang> is kk
 PASS  AC-01  page title changes to Kazakh

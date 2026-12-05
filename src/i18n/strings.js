@@ -65,6 +65,8 @@ window.STRINGS = {
     "activities.extra": "Оқудан тыс қызмет",
     "hobby.1": "Күнделікті істерге арналған шағын Python бағдарламалары",
     "hobby.2": "Веб-дизайн және беттердің макетін жасау",
+    "hobby.3": "Шахмат",
+    "hobby.4": "Тоқаш пен торт пісіру",
     "achievement.1": "Объектіге бағытталған бағдарламалау және веб-әзірлеу пәндері бойынша аяқталған командалық жобалар (TypeCat)",
     "extra.1": "Курстастарыммен дәрістен тыс командалық жобалар",
 
@@ -174,6 +176,8 @@ window.STRINGS = {
     "activities.extra": "Внеучебная деятельность",
     "hobby.1": "Небольшие программы на Python для повседневных задач",
     "hobby.2": "Веб-дизайн и вёрстка страниц",
+    "hobby.3": "Шахматы",
+    "hobby.4": "Выпечка",
     "achievement.1": "Завершённые командные проекты по объектно-ориентированному программированию и веб-разработке (TypeCat)",
     "extra.1": "Командные проекты с однокурсниками вне лекций",
 
@@ -283,6 +287,8 @@ window.STRINGS = {
     "activities.extra": "Extracurricular activities",
     "hobby.1": "Small Python programs for everyday tasks",
     "hobby.2": "Web design and page layout",
+    "hobby.3": "Chess",
+    "hobby.4": "Baking",
     "achievement.1": "Completed team projects for Object-Oriented Programming and Web Development (TypeCat)",
     "extra.1": "Team projects with classmates outside lectures",
 
